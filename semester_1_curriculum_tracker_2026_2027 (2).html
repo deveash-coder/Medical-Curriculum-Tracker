@@ -1,0 +1,2427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semester 1 Curriculum Tracker (2026–2027)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
+      background-color: #f3f6fb;
+      background-image:
+        radial-gradient(ellipse 70% 45% at 50% -10%, rgba(99, 102, 241, 0.12) 0%, transparent 70%),
+        linear-gradient(180deg, #f6f8fc 0%, #eef2f8 100%);
+      background-attachment: fixed;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: -0.025em;
+    }
+    .font-mono-num {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .bento-card, .liquid-glass {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 8px 24px -10px rgba(15, 23, 42, 0.08);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background 0.22s ease;
+    }
+    .bento-card:hover {
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        0 14px 30px -12px rgba(79, 70, 229, 0.14);
+    }
+    .liquid-pill {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 8px -2px rgba(15, 23, 42, 0.06);
+    }
+    html.dark body {
+      background-color: #090d16;
+      background-image:
+        radial-gradient(ellipse 70% 45% at 50% -10%, rgba(99, 102, 241, 0.18) 0%, transparent 70%),
+        linear-gradient(180deg, #090d16 0%, #0d1322 100%);
+    }
+    html.dark .bento-card, html.dark .liquid-glass {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.56) 0%, rgba(15, 23, 42, 0.42) 100%) !important;
+      border-color: rgba(255, 255, 255, 0.16) !important;
+      box-shadow:
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.22),
+        inset 0 -1px 1px rgba(0, 0, 0, 0.35),
+        0 16px 38px -12px rgba(0, 0, 0, 0.65);
+    }
+    html.dark .liquid-pill {
+      background: rgba(30, 41, 59, 0.55) !important;
+      border-color: rgba(255, 255, 255, 0.16) !important;
+      box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.18), 0 4px 12px -4px rgba(0, 0, 0, 0.4);
+    }
+    .progress-fill {
+      transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    html.dark body {
+      background-color: #0b1120;
+      color: #e2e8f0;
+    }
+    html.dark .bg-white {
+      background-color: #111827 !important;
+      border-color: #1f2937 !important;
+    }
+    html.dark .bg-slate-50, html.dark .bg-slate-50\/80, html.dark .bg-slate-50\/70, html.dark .bg-slate-50\/50 {
+      background-color: #0f172a !important;
+    }
+    html.dark .bg-slate-100 {
+      background-color: #1e293b !important;
+    }
+    html.dark .text-slate-900, html.dark .text-slate-800 {
+      color: #f1f5f9 !important;
+    }
+    html.dark .text-slate-700, html.dark .text-slate-600 {
+      color: #cbd5e1 !important;
+    }
+    html.dark .text-slate-500, html.dark .text-slate-400 {
+      color: #94a3b8 !important;
+    }
+    html.dark .border-slate-200, html.dark .border-slate-100 {
+      border-color: #1f2937 !important;
+    }
+    html.dark input, html.dark textarea, html.dark select {
+      background-color: #0f172a !important;
+      color: #f1f5f9 !important;
+      border-color: #334155 !important;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Header -->
+    <header class="mb-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+              Academic Year 2026–2027
+            </span>
+            <span id="exam-countdown-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+              Exam: 29/12/2026
+            </span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+            Semester 1 Curriculum Tracker
+          </h1>
+          <p class="text-sm text-slate-500 mt-1">
+            Multi-pass study tracking, daily exam planner, custom tags, and Pomodoro focus timer.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-xl bg-white border border-slate-200 text-slate-700 shadow-xs">
+            <span class="text-slate-400">Exam:</span>
+            <input id="exam-date-input" type="date" value="2026-12-29" class="text-xs font-semibold text-slate-800 bg-transparent focus:outline-none" />
+          </label>
+          <button id="btn-sync-open" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 shadow-xs transition">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+            Sync Devices
+            <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-slate-300"></span>
+          </button>
+          <div class="relative">
+            <button id="btn-notif-open" type="button" title="Notifications & Reminders" class="relative inline-flex items-center justify-center p-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 shadow-xs transition">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+              <span id="notif-badge" class="hidden absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+            </button>
+            <div id="notif-popover" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl border border-slate-200 shadow-xl z-40 overflow-hidden">
+              <div class="p-3.5 border-b border-slate-100 flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-900">Notifications &amp; Study Reminders</span>
+                <button id="btn-notif-clear" type="button" class="text-[11px] font-semibold text-indigo-600 hover:text-indigo-800">Mark all read</button>
+              </div>
+              <div class="p-3 bg-slate-50 border-b border-slate-100 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-semibold text-slate-700">Browser Desktop Alerts</span>
+                  <button id="btn-enable-browser-notif" type="button" class="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition">Enable</button>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] text-slate-600">Daily study reminder at</span>
+                  <input id="reminder-time-input" type="time" value="20:00" class="text-[11px] px-2 py-0.5 rounded-md border border-slate-200 bg-white font-semibold" />
+                </div>
+              </div>
+              <div id="notif-list" class="max-h-64 overflow-y-auto divide-y divide-slate-100"></div>
+            </div>
+          </div>
+          <button id="btn-theme-toggle" type="button" title="Toggle Dark Mode" class="inline-flex items-center justify-center p-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 shadow-xs transition">
+            <svg id="icon-sun" class="hidden w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <svg id="icon-moon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          </button>
+          <button id="btn-export" type="button" title="Export JSON" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 shadow-xs transition">
+            <svg class="w-3.5 h-3.5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
+            <span class="hidden sm:inline">Export</span>
+          </button>
+          <label title="Import JSON" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 shadow-xs transition cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M16 8l-4-4m0 0L8 8m4-4v12"/></svg>
+            <span class="hidden sm:inline">Import</span>
+            <input id="input-import" type="file" accept=".json" class="hidden" />
+          </label>
+          <button id="btn-reset" type="button" class="inline-flex items-center px-2.5 py-1.5 text-xs font-medium rounded-xl bg-white border border-rose-200 text-rose-600 hover:bg-rose-50 shadow-xs transition">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Top Dashboard: Progress + Pomodoro -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-5">
+        <!-- Overall Progress & Daily Target Card -->
+        <div class="lg:col-span-2 bento-card rounded-3xl p-6 flex flex-col justify-between relative overflow-hidden">
+          <div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+              <div class="flex items-center gap-3.5">
+                <div class="relative w-14 h-14 shrink-0">
+                  <svg class="w-14 h-14 -rotate-90" viewBox="0 0 56 56">
+                    <defs>
+                      <linearGradient id="ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#6366f1" />
+                        <stop offset="50%" stop-color="#8b5cf6" />
+                        <stop offset="100%" stop-color="#10b981" />
+                      </linearGradient>
+                    </defs>
+                    <circle cx="28" cy="28" r="23" fill="none" stroke="currentColor" stroke-width="5" class="text-slate-200/70" />
+                    <circle id="overall-ring" cx="28" cy="28" r="23" fill="none" stroke="url(#ring-grad)" stroke-width="5" stroke-linecap="round" stroke-dasharray="144.51" stroke-dashoffset="144.51" class="progress-fill" />
+                  </svg>
+                  <span id="overall-pct" class="absolute inset-0 flex items-center justify-center text-xs font-bold text-slate-900 tabular-nums">0%</span>
+                </div>
+                <div>
+                  <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Overall Completion</div>
+                  <div id="overall-count" class="text-base font-bold text-slate-900 mt-0.5">0 of 126 items</div>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-1.5 text-xs font-medium">
+                <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-100">
+                  Lectures: <strong id="lec-count">0/94</strong>
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-100">
+                  Practicals: <strong id="prac-count">0/32</strong>
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-100">
+                  Flagged: <strong id="flag-count">0</strong>
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-purple-50 text-purple-700 border border-purple-100">
+                  Pomodoros: <strong id="pomo-total-count">0</strong>
+                </span>
+              </div>
+            </div>
+            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+              <div id="overall-bar" class="h-full bg-gradient-to-r from-indigo-500 via-violet-500 to-emerald-500 rounded-full progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Pass Stages + Daily Target Strip -->
+          <div class="mt-4 pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-slate-400 font-medium">Passes:</span>
+              <span class="px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 font-medium">1st Pass: <strong id="pass-1-count">0</strong></span>
+              <span class="px-2 py-0.5 rounded-md bg-violet-50 text-violet-700 font-medium">Reviewed: <strong id="pass-2-count">0</strong></span>
+              <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 font-medium">Mastered: <strong id="pass-3-count">0</strong></span>
+            </div>
+            <div id="daily-target-pill" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-semibold">
+              Daily target: 0 items/day
+            </div>
+          </div>
+        </div>
+
+        <!-- Built-in Pomodoro Timer & White Noise -->
+        <div class="rounded-3xl p-6 text-white flex flex-col justify-between relative overflow-hidden" style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.78) 0%, rgba(30, 27, 75, 0.68) 100%); backdrop-filter: blur(28px) saturate(190%); -webkit-backdrop-filter: blur(28px) saturate(190%); border: 1px solid rgba(255, 255, 255, 0.25); box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.32), 0 16px 38px -12px rgba(15, 23, 42, 0.45);">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <span id="pomo-phase-badge" class="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-md bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
+                Focus
+              </span>
+              <div class="flex rounded-lg bg-slate-800 p-0.5 text-[11px] font-medium">
+                <button type="button" data-pomo-preset="25" class="pomo-preset-btn px-2 py-0.5 rounded-md bg-indigo-600 text-white">25/5</button>
+                <button type="button" data-pomo-preset="50" class="pomo-preset-btn px-2 py-0.5 rounded-md text-slate-300 hover:text-white">50/10</button>
+              </div>
+            </div>
+            <span id="pomo-time" class="text-3xl font-bold font-mono-num tracking-tight bg-gradient-to-r from-white to-indigo-200 bg-clip-text text-transparent">25:00</span>
+          </div>
+
+          <div class="my-2.5">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400">Active Topic</div>
+            <div id="pomo-active-task" class="text-xs font-medium text-slate-200 truncate mt-0.5">
+              No topic selected — click Focus on any item
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800">
+            <div class="flex items-center gap-1.5">
+              <button id="btn-pomo-toggle" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white transition">
+                Start
+              </button>
+              <button id="btn-pomo-reset" type="button" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
+                Reset
+              </button>
+              <button id="btn-pomo-skip" type="button" title="Switch Focus/Break" class="px-2 py-1.5 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
+                Skip
+              </button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <select id="noise-select" aria-label="White noise" class="bg-slate-800 border border-slate-700 text-slate-200 text-[11px] rounded-lg px-2 py-1 focus:outline-none">
+                <option value="off">Noise: Off</option>
+                <option value="white">White Noise</option>
+                <option value="brown">Brown / Rain</option>
+              </select>
+              <input id="noise-volume" type="range" min="0" max="100" value="35" title="Noise volume" class="w-14 accent-indigo-500 cursor-pointer" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Module Summary Grid -->
+      <div id="module-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4"></div>
+
+      <!-- Pinned Up Next Queue -->
+      <div class="mt-4 bento-card rounded-3xl p-5">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-600">Up Next Queue</h2>
+            <span class="text-xs text-slate-400 hidden sm:inline">(Today's scheduled &amp; next remaining items)</span>
+          </div>
+          <span id="today-achievement-mini" class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-100">
+            Today: 0/0 done
+          </span>
+        </div>
+        <div id="up-next-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+      </div>
+    </header>
+
+    <!-- View Switcher Tabs -->
+    <div class="flex items-center justify-between gap-3 mb-4">
+      <div class="inline-flex rounded-full liquid-pill p-1">
+        <button type="button" data-view="curriculum" class="view-tab-btn px-4 py-2 text-xs font-semibold rounded-lg transition">
+          Curriculum
+        </button>
+        <button type="button" data-view="planner" class="view-tab-btn px-4 py-2 text-xs font-semibold rounded-lg transition">
+          Daily Planner (Until Exam)
+        </button>
+      </div>
+    </div>
+
+    <!-- VIEW 1: CURRICULUM -->
+    <div id="view-curriculum">
+      <!-- Filter & Search Toolbar -->
+      <section class="bento-card rounded-3xl p-4 sm:p-5 mb-6 space-y-3">
+        <div class="flex flex-col md:flex-row gap-3">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <input id="search-input" type="text" placeholder="Search lectures, practicals, subjects, or tags..." class="w-full pl-9 pr-8 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
+            <button id="btn-clear-search" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-medium">Clear</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-expand-all" type="button" class="px-3 py-2 text-xs font-medium rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Expand All</button>
+            <button id="btn-collapse-all" type="button" class="px-3 py-2 text-xs font-medium rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Collapse All</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex flex-wrap items-center gap-1.5" id="type-filters">
+            <span class="text-xs font-medium text-slate-400 mr-1">Type:</span>
+            <button data-type="all" class="filter-type-btn px-2.5 py-1 text-xs font-medium rounded-lg transition">All</button>
+            <button data-type="Lecture" class="filter-type-btn px-2.5 py-1 text-xs font-medium rounded-lg transition">Lectures</button>
+            <button data-type="Practical" class="filter-type-btn px-2.5 py-1 text-xs font-medium rounded-lg transition">Practicals</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5" id="status-filters">
+            <span class="text-xs font-medium text-slate-400 mr-1">Status:</span>
+            <button data-status="all" class="filter-status-btn px-2.5 py-1 text-xs font-medium rounded-lg transition">All</button>
+            <button data-status="todo" class="filter-status-btn px-2.5 py-1 text-xs font-medium rounded-lg transition">To-Do</button>
+            <button data-status="done" class="filter-status-btn px-2.5 py-1 text-xs font-medium rounded-lg transition">Completed</button>
+            <button data-status="pass1" class="filter-status-btn px-2.5 py-1 text-xs font-medium rounded-lg transition">1st Pass</button>
+            <button data-status="pass2" class="filter-status-btn px-2.5 py-1 text-xs font-medium rounded-lg transition">Reviewed</button>
+            <button data-status="pass3" class="filter-status-btn px-2.5 py-1 text-xs font-medium rounded-lg transition">Mastered</button>
+            <button data-status="flagged" class="filter-status-btn px-2.5 py-1 text-xs font-medium rounded-lg transition">Flagged</button>
+          </div>
+        </div>
+
+        <!-- Tag Filter Row -->
+        <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-100" id="tag-filters"></div>
+      </section>
+
+      <!-- Curriculum List -->
+      <main id="curriculum-container" class="space-y-5"></main>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center">
+        <p class="text-sm font-medium text-slate-600">No curriculum items match your current filters.</p>
+        <button id="btn-reset-filters" type="button" class="mt-3 px-4 py-2 text-xs font-semibold rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition">
+          Clear Filters
+        </button>
+      </div>
+    </div>
+
+    <!-- VIEW 2: DAILY PLANNER -->
+    <div id="view-planner" class="hidden space-y-5">
+      <div class="bento-card rounded-3xl p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Study Distribution &amp; Daily Achievement</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Distribute remaining items across days until your exam and check off each day's target.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-auto-distribute" type="button" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 transition">
+              Auto-Distribute Remaining
+            </button>
+            <button id="btn-clear-schedule" type="button" class="px-3 py-2 text-xs font-medium rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              Clear Schedule
+            </button>
+          </div>
+        </div>
+
+        <!-- Day Strip -->
+        <div id="planner-day-strip" class="flex gap-2 overflow-x-auto pb-2"></div>
+      </div>
+
+      <!-- Selected Day To-Do Panel -->
+      <div class="bento-card rounded-3xl overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Daily To-Do List</div>
+            <h3 id="planner-day-title" class="text-lg font-bold text-slate-900 mt-0.5">Today</h3>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="text-right">
+              <div id="planner-day-stats" class="text-xs font-semibold text-slate-700">0 of 0 completed</div>
+              <div class="w-32 h-2 bg-slate-100 rounded-full overflow-hidden mt-1">
+                <div id="planner-day-bar" class="h-full bg-emerald-500 rounded-full progress-fill" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Add to This Day -->
+        <div class="px-4 sm:px-5 py-3 bg-slate-50 border-b border-slate-100 flex flex-col sm:flex-row gap-2">
+          <select id="planner-add-select" class="flex-1 text-xs p-2 rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="">+ Assign an unscheduled or remaining item to this day...</option>
+          </select>
+          <button id="btn-planner-add" type="button" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition shrink-0">
+            Add to Day
+          </button>
+        </div>
+
+        <div id="planner-day-items"></div>
+      </div>
+
+      <!-- Daily Achievement History Log -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Study History Log</h3>
+            <p class="text-xs text-slate-500">Your daily completed items and Pomodoro sessions over time.</p>
+          </div>
+        </div>
+        <div id="planner-history-log" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sync Devices Modal -->
+  <div id="sync-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Sync Progress Across Devices</h2>
+          <p class="text-xs text-slate-500 mt-1">
+            Progress is saved locally in each browser. Copy your Sync Code on your laptop and paste it on your phone (or vice versa) to transfer everything.
+          </p>
+        </div>
+        <button id="btn-sync-close" type="button" class="text-slate-400 hover:text-slate-600 text-sm font-bold px-1">✕</button>
+      </div>
+
+      <!-- Auto Cloud Sync -->
+      <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-indigo-900">Automatic Cloud Sync (Firebase / JSONBin)</span>
+          <span id="cloud-status-text" class="text-[11px] font-semibold text-slate-500">Not connected</span>
+        </div>
+        <input id="cloud-url-input" type="url" placeholder="https://your-db-default-rtdb.firebaseio.com or JSONBin URL" class="w-full text-xs px-2.5 py-2 rounded-lg border border-indigo-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <input id="cloud-key-input" type="password" placeholder="Optional: JSONBin X-Master-Key (leave blank for Firebase)" class="w-full text-xs px-2.5 py-1.5 rounded-lg border border-indigo-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button id="btn-copy-apps-script" type="button" class="text-[11px] font-semibold text-indigo-700 hover:text-indigo-900 underline">
+            Copy Apps Script Code
+          </button>
+          <div class="flex items-center gap-1.5">
+            <button id="btn-cloud-disconnect" type="button" class="px-2.5 py-1.5 text-[11px] font-medium rounded-lg bg-white border border-slate-200 text-slate-600 hover:bg-slate-100">
+              Disconnect
+            </button>
+            <button id="btn-cloud-connect" type="button" class="px-3 py-1.5 text-[11px] font-semibold rounded-lg bg-indigo-600 text-white hover:bg-indigo-700">
+              Save &amp; Sync Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-2 pt-1">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-slate-700">Manual Sync Code (Offline / Quick Copy)</span>
+          <button id="btn-copy-sync" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition">
+            Copy Sync Code
+          </button>
+        </div>
+        <textarea id="sync-export-box" readonly rows="2" class="w-full text-[11px] font-mono p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 focus:outline-none"></textarea>
+      </div>
+
+      <div class="space-y-2 pt-2 border-t border-slate-100">
+        <span class="block text-xs font-semibold text-slate-700">2. Paste from another device</span>
+        <textarea id="sync-import-box" rows="2" placeholder="Paste Sync Code or JSON backup here..." class="w-full text-[11px] font-mono p-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        <div class="flex justify-end">
+          <button id="btn-apply-sync" type="button" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition">
+            Restore Progress
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-sm w-full p-5 shadow-xl">
+      <h2 class="text-base font-bold text-slate-900">Reset all progress?</h2>
+      <p class="text-sm text-slate-500 mt-1.5">This will clear all study passes, flags, custom tags, Pomodoro logs, schedule assignments, and notes. This cannot be undone.</p>
+      <div class="flex justify-end gap-2 mt-5">
+        <button id="btn-cancel-reset" type="button" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Cancel</button>
+        <button id="btn-confirm-reset" type="button" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-rose-600 text-white hover:bg-rose-700 transition">Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-medium shadow-lg"></div>
+
+  <script>
+    const CURRICULUM = [
+      {
+        id: 'PAH101',
+        code: 'PAH 101',
+        term: '26-27',
+        color: 'indigo',
+        subjects: [
+          {
+            id: 'anatomy',
+            name: 'Anatomy',
+            groups: [
+              {
+                type: 'Lecture',
+                label: 'Lectures',
+                items: [
+                  { id: 'pah-anat-l1', num: 1, title: 'Introduction to General Anatomy' },
+                  { id: 'pah-anat-l2', num: 2, title: 'Skin' },
+                  { id: 'pah-anat-l3', num: 3, title: 'Bone' },
+                  { id: 'pah-anat-l4', num: 4, title: 'Joints' },
+                  { id: 'pah-anat-l5', num: 5, title: 'CVS, lymphatic' },
+                  { id: 'pah-anat-l6', num: 6, title: 'Muscles' },
+                  { id: 'pah-anat-l7', num: 7, title: 'Nervous system' },
+                  { id: 'pah-anat-l8', num: 8, title: 'Scalp' },
+                  { id: 'pah-anat-l9', num: 9, title: 'Face' }
+                ]
+              },
+              {
+                type: 'Practical',
+                label: 'Practical',
+                items: [
+                  { id: 'pah-anat-p1', num: 1, title: 'Anatomical position and terms' },
+                  { id: 'pah-anat-p2', num: 2, title: 'Bones of upper limb' },
+                  { id: 'pah-anat-p3', num: 3, title: 'Bones of lower limb' },
+                  { id: 'pah-anat-p4', num: 4, title: 'Skull & Mandible' },
+                  { id: 'pah-anat-p5', num: 5, title: 'Thoracic cage & vertebrae' },
+                  { id: 'pah-anat-p6', num: 6, title: 'Face, scalp & body systems' }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'embryology',
+            name: 'Embryology',
+            groups: [
+              {
+                type: 'Lecture',
+                label: 'Lectures',
+                items: [
+                  { id: 'pah-emb-l1', num: 1, title: 'Genital organs (FOM Damietta University - Fekry)' },
+                  { id: 'pah-emb-l2', num: 2, title: '1st week of pregnancy (FOM Damietta University - Fekry)' },
+                  { id: 'pah-emb-l3', num: 3, title: '2nd week of pregnancy (FOM Damietta University - Fekry)' },
+                  { id: 'pah-emb-l4', num: 4, title: '3rd week of pregnancy (FOM Damietta University - Fekry)' },
+                  { id: 'pah-emb-l5', num: 5, title: 'Folding & neurolation (FOM Damietta University - Fekry)' },
+                  { id: 'pah-emb-l6', num: 6, title: 'Fetal membranes I (amnion, amniotic fluid, yolk sac & umbilical cord)' },
+                  { id: 'pah-emb-l7', num: 7, title: 'Fetal membranes II (Placenta) & twins' }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'histology',
+            name: 'Histology',
+            groups: [
+              {
+                type: 'Lecture',
+                label: 'Lectures',
+                items: [
+                  { id: 'pah-hist-l1', num: 1, title: 'Cell structure and membranous organelles' },
+                  { id: 'pah-hist-l2', num: 2, title: 'Membranous cell organelles' },
+                  { id: 'pah-hist-l3', num: 3, title: 'Non-membranous cell organelles' },
+                  { id: 'pah-hist-l4', num: 4, title: 'Cell inclusion and nucleus' },
+                  { id: 'pah-hist-l5', num: 5, title: 'Cell Division' },
+                  { id: 'pah-hist-l6', num: 6, title: 'Structure of the epithelium 1 (Dr. Nasra)' },
+                  { id: 'pah-hist-l7', num: 7, title: 'Structure of the epithelium 2 (Dr. Nasra)' },
+                  { id: 'pah-hist-l8', num: 8, title: 'Structure of CT 1 (Dr. Nasra)' },
+                  { id: 'pah-hist-l9', num: 9, title: 'Structure of CT 2 (Dr. Nasra)' },
+                  { id: 'pah-hist-l10', num: 10, title: 'Structure of muscular tissue (Dr. Nasra)' },
+                  { id: 'pah-hist-l11', num: 11, title: 'Structure of Nervous tissue (Dr. Nasra)' },
+                  { id: 'pah-hist-l12', num: 12, title: 'Structure of skin (Dr. Nasra)' }
+                ]
+              },
+              {
+                type: 'Practical',
+                label: 'Practical',
+                items: [
+                  { id: 'pah-hist-p1', num: 1, title: 'Introduction to Histology' },
+                  { id: 'pah-hist-p2', num: 2, title: 'Cell organelles' },
+                  { id: 'pah-hist-p3', num: 3, title: 'Nucleus and Epithelium' },
+                  { id: 'pah-hist-p4', num: 4, title: 'CT, muscle, nervous tissues, skin' }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'PBG102',
+        code: 'PBG 102',
+        term: '26-27',
+        color: 'emerald',
+        subjects: [
+          {
+            id: 'biochemistry',
+            name: 'Biochemistry',
+            groups: [
+              {
+                type: 'Lecture',
+                label: 'Lectures',
+                items: [
+                  { id: 'pbg-bio-l1', num: 1, title: 'Monosaccharides and Its Derivatives' },
+                  { id: 'pbg-bio-l2', num: 2, title: 'Disaccharides and Polysaccharides' },
+                  { id: 'pbg-bio-l3', num: 3, title: 'GAGs and Glycoproteins' },
+                  { id: 'pbg-bio-l4', num: 4, title: 'Lipid Chemistry' },
+                  { id: 'pbg-bio-l5', num: 5, title: 'Compound Lipids' },
+                  { id: 'pbg-bio-l6', num: 6, title: 'Derived Lipids' },
+                  { id: 'pbg-bio-l7', num: 7, title: 'Protein Chemistry' },
+                  { id: 'pbg-bio-l8', num: 8, title: 'Amino Acids' },
+                  { id: 'pbg-bio-l9', num: 9, title: 'Protein Structure' },
+                  { id: 'pbg-bio-l10', num: 10, title: 'Enzymes' },
+                  { id: 'pbg-bio-l11', num: 11, title: 'Clinical Enzymology' }
+                ]
+              },
+              {
+                type: 'Practical',
+                label: 'Practical',
+                items: [
+                  { id: 'pbg-bio-p1', num: 1, title: 'Laboratory Safety' },
+                  { id: 'pbg-bio-p2', num: 2, title: 'Measurement of Glucose in Body Fluids' },
+                  { id: 'pbg-bio-p3', num: 3, title: 'Identification of Protein in Body Fluids' }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'genetics',
+            name: 'Genetics',
+            groups: [
+              {
+                type: 'Lecture',
+                label: 'Lectures',
+                items: [
+                  { id: 'pbg-gen-l1', num: 1, title: 'Nucleic Acids' },
+                  { id: 'pbg-gen-l2', num: 2, title: 'DNA Packing (organization)' },
+                  { id: 'pbg-gen-l3', num: 3, title: 'Principles of Heredity' },
+                  { id: 'pbg-gen-l4', num: 4, title: 'Karyotyping' },
+                  { id: 'pbg-gen-l5', num: 5, title: 'DNA Replication' },
+                  { id: 'pbg-gen-l6', num: 6, title: 'Transcription' },
+                  { id: 'pbg-gen-l7', num: 7, title: 'Translation' },
+                  { id: 'pbg-gen-l8', num: 8, title: 'Regulation of Gene Expression' },
+                  { id: 'pbg-gen-l9', num: 9, title: 'DNA Mutation' },
+                  { id: 'pbg-gen-l10', num: 10, title: 'DNA Repair' }
+                ]
+              },
+              {
+                type: 'Practical',
+                label: 'Practical',
+                items: [
+                  { id: 'pbg-gen-p1', num: 1, title: 'DNA extraction and PCR' },
+                  { id: 'pbg-gen-p2', num: 2, title: 'Electrophoresis and DNA Identification' }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'PPM104',
+        code: 'PPM 104',
+        term: '26-27',
+        color: 'amber',
+        subjects: [
+          {
+            id: 'microbiology',
+            name: 'Microbiology',
+            groups: [
+              {
+                type: 'Lecture',
+                label: 'Lectures',
+                items: [
+                  { id: 'ppm-mic-l1', num: 1, title: 'Introduction and Chain of Infection' },
+                  { id: 'ppm-mic-l2', num: 2, title: 'General Bacteriology 1' },
+                  { id: 'ppm-mic-l3', num: 3, title: 'General Bacteriology 2' },
+                  { id: 'ppm-mic-l4', num: 4, title: 'Genetics' },
+                  { id: 'ppm-mic-l5', num: 5, title: 'Antimicrobials' },
+                  { id: 'ppm-mic-l6', num: 6, title: 'Sterilization and Disinfection' },
+                  { id: 'ppm-mic-l7', num: 7, title: 'General Virology' },
+                  { id: 'ppm-mic-l8', num: 8, title: 'General Mycology' }
+                ]
+              },
+              {
+                type: 'Practical',
+                label: 'Practicals',
+                items: [
+                  { id: 'ppm-mic-p1', num: 1, title: 'Microscope' },
+                  { id: 'ppm-mic-p2', num: 2, title: 'Media' },
+                  { id: 'ppm-mic-p3', num: 3, title: 'Clinical Case Scenario & Sample Collection' }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'parasitology',
+            name: 'Parasitology',
+            groups: [
+              {
+                type: 'Lecture',
+                label: 'Lectures',
+                items: [
+                  { id: 'ppm-para-l1', num: 1, title: 'General Concepts of Parasitology' },
+                  { id: 'ppm-para-l2', num: 2, title: 'Helminthology' },
+                  { id: 'ppm-para-l3', num: 3, title: 'Protozology (modified)' },
+                  { id: 'ppm-para-l4', num: 4, title: 'Entomology' },
+                  { id: 'ppm-para-l5', num: 5, title: 'Myiasis' }
+                ]
+              },
+              {
+                type: 'Practical',
+                label: 'Practicals',
+                items: [
+                  { id: 'ppm-para-p1', num: 1, title: 'Introduction to Parasitology' },
+                  { id: 'ppm-para-p2', num: 2, title: 'Clinical Case Scenarios' }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'pathology',
+            name: 'Pathology',
+            groups: [
+              {
+                type: 'Lecture',
+                label: 'Lectures',
+                items: [
+                  { id: 'ppm-path-l1', num: 1, title: 'Pathology Introduction' },
+                  { id: 'ppm-path-l2', num: 2, title: 'Reversible Cell Injury' },
+                  { id: 'ppm-path-l3', num: 3, title: 'Irreversible Cell Injury' },
+                  { id: 'ppm-path-l4', num: 4, title: 'Repair' },
+                  { id: 'ppm-path-l5', num: 5, title: 'Acute Inflammation' },
+                  { id: 'ppm-path-l6', num: 6, title: 'Types of Acute Inflammation' },
+                  { id: 'ppm-path-l7', num: 7, title: 'Chronic Inflammation' },
+                  { id: 'ppm-path-l8', num: 8, title: 'Introduction to Neoplasia' },
+                  { id: 'ppm-path-l9', num: 9, title: 'Spread of Malignant Tumors' },
+                  { id: 'ppm-path-l10', num: 10, title: 'Tumor Classification' }
+                ]
+              },
+              {
+                type: 'Practical',
+                label: 'Practicals',
+                items: [
+                  { id: 'ppm-path-p1', num: 1, title: 'Pathology, Cell Injury' },
+                  { id: 'ppm-path-p2', num: 2, title: 'Pathology, Tissue Repair' },
+                  { id: 'ppm-path-p3', num: 3, title: 'Pathology, Inflammation' },
+                  { id: 'ppm-path-p4', num: 4, title: 'Pathology, Neoplasia' }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'PPP103',
+        code: 'PPP 103',
+        term: '26-27',
+        color: 'rose',
+        subjects: [
+          {
+            id: 'pharmacology',
+            name: 'Pharmacology',
+            groups: [
+              {
+                type: 'Lecture',
+                label: 'Lectures',
+                items: [
+                  { id: 'ppp-phar-l1', num: 1, title: 'Pharmacodynamic 1' },
+                  { id: 'ppp-phar-l2', num: 2, title: 'Pharmacodynamic 2' },
+                  { id: 'ppp-phar-l3', num: 3, title: 'Pharmacodynamic 3' },
+                  { id: 'ppp-phar-l4', num: 4, title: 'Pharmacodynamic 4' },
+                  { id: 'ppp-phar-l5', num: 5, title: 'Pharmacokinetic 1' },
+                  { id: 'ppp-phar-l6', num: 6, title: 'Pharmacokinetic 2' },
+                  { id: 'ppp-phar-l7', num: 7, title: 'Pharmacokinetic 3' },
+                  { id: 'ppp-phar-l8', num: 8, title: 'Pharmacokinetic 4' },
+                  { id: 'ppp-phar-l9', num: 9, title: 'Pharmacokinetic 5' },
+                  { id: 'ppp-phar-l10', num: 10, title: 'Cholinergic agonists' },
+                  { id: 'ppp-phar-l11', num: 11, title: 'Cholinergic antagonists' },
+                  { id: 'ppp-phar-l12', num: 12, title: 'Sympathetic agonist' },
+                  { id: 'ppp-phar-l13', num: 13, title: 'Sympathetic antagonist' }
+                ]
+              },
+              {
+                type: 'Practical',
+                label: 'Practical',
+                items: [
+                  { id: 'ppp-phar-p1', num: 1, title: 'Drug discovery, development' },
+                  { id: 'ppp-phar-p2', num: 2, title: 'Sources & Dosage forms of drugs' },
+                  { id: 'ppp-phar-p3', num: 3, title: 'Routes of drug administration' },
+                  { id: 'ppp-phar-p4', num: 4, title: 'Drug concentration, Practical revision' },
+                  { id: 'ppp-phar-p5', num: 5, title: 'Experimental pharmacology' }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'physiology',
+            name: 'Physiology',
+            groups: [
+              {
+                type: 'Lecture',
+                label: 'Lectures',
+                items: [
+                  { id: 'ppp-phys-l1', num: 1, title: 'Introduction to physiology' },
+                  { id: 'ppp-phys-l2', num: 2, title: 'RMP & NAP Level 1' },
+                  { id: 'ppp-phys-l3', num: 3, title: 'Excitability of the nerve' },
+                  { id: 'ppp-phys-l4', num: 4, title: 'Molecular mechanism of muscle contraction' },
+                  { id: 'ppp-phys-l5', num: 5, title: 'Motor end plate potential' },
+                  { id: 'ppp-phys-l6', num: 6, title: 'Autonomic physiology' },
+                  { id: 'ppp-phys-l7', num: 7, title: 'Autonomic ganglia' },
+                  { id: 'ppp-phys-l8', num: 8, title: 'Sympathetic system' },
+                  { id: 'ppp-phys-l9', num: 9, title: 'Parasympathetic' }
+                ]
+              },
+              {
+                type: 'Practical',
+                label: 'Practical',
+                items: [
+                  { id: 'ppp-phys-p1', num: 1, title: 'Diffusion' },
+                  { id: 'ppp-phys-p2', num: 2, title: 'Osmosis' },
+                  { id: 'ppp-phys-p3', num: 3, title: 'Nerve conduction' }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'sem1_curriculum_tracker_v1';
+    const DEFAULT_EXAM_DATE = '2026-12-29';
+    const DEFAULT_TAGS = ['High-Yield', 'Anki Done', 'OSPE/Practical'];
+    const PASS_META = [
+      { level: 0, label: 'Not Started', cls: 'bg-slate-100 text-slate-500 border-slate-200' },
+      { level: 1, label: '1st Pass', cls: 'bg-sky-50 text-sky-700 border-sky-200' },
+      { level: 2, label: 'Reviewed', cls: 'bg-violet-50 text-violet-700 border-violet-200' },
+      { level: 3, label: 'Mastered', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' }
+    ];
+    const COLOR_MAP = {
+      indigo: { badge: 'bg-indigo-50 text-indigo-700 border-indigo-200', bar: 'bg-indigo-600', ring: 'ring-indigo-500 border-indigo-400' },
+      emerald: { badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', bar: 'bg-emerald-600', ring: 'ring-emerald-500 border-emerald-400' },
+      amber: { badge: 'bg-amber-50 text-amber-700 border-amber-200', bar: 'bg-amber-500', ring: 'ring-amber-500 border-amber-400' },
+      rose: { badge: 'bg-rose-50 text-rose-700 border-rose-200', bar: 'bg-rose-600', ring: 'ring-rose-500 border-rose-400' }
+    };
+
+    function toIsoDate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function getTodayIso() {
+      return toIsoDate(new Date());
+    }
+
+    let state = {
+      passes: {},
+      flagged: {},
+      notes: {},
+      tags: {},
+      customTagList: [...DEFAULT_TAGS],
+      schedule: {},
+      pomodoros: {},
+      history: {},
+      updatedAt: 0,
+      cloudUrl: "",
+      cloudKey: "",
+      darkMode: false,
+      reminderTime: "20:00",
+      notifications: [],
+      examDate: DEFAULT_EXAM_DATE,
+      collapsedSubjects: {},
+      openNotes: {},
+      openTagEditor: {},
+      selectedModule: 'all',
+      typeFilter: 'all',
+      statusFilter: 'all',
+      tagFilter: 'all',
+      search: '',
+      activeView: 'curriculum',
+      selectedPlannerDate: getTodayIso()
+    };
+
+    // Pomodoro state
+    let pomo = {
+      presetFocus: 25,
+      presetBreak: 5,
+      phase: 'focus',
+      secondsLeft: 25 * 60,
+      running: false,
+      activeItemId: null,
+      timerId: null
+    };
+
+    // Web Audio API White/Brown Noise
+    let audioCtx = null;
+    let noiseNode = null;
+    let gainNode = null;
+
+    function startNoise(type) {
+      stopNoise();
+      if (type === 'off') return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const bufferSize = audioCtx.sampleRate * 2;
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const output = buffer.getChannelData(0);
+
+        if (type === 'white') {
+          for (let i = 0; i < bufferSize; i++) output[i] = Math.random() * 2 - 1;
+        } else {
+          let lastOut = 0;
+          for (let i = 0; i < bufferSize; i++) {
+            const white = Math.random() * 2 - 1;
+            output[i] = (lastOut + 0.02 * white) / 1.02;
+            lastOut = output[i];
+            output[i] *= 3.2;
+          }
+        }
+
+        noiseNode = audioCtx.createBufferSource();
+        noiseNode.buffer = buffer;
+        noiseNode.loop = true;
+
+        gainNode = audioCtx.createGain();
+        const vol = Number(document.getElementById('noise-volume').value) / 100;
+        gainNode.gain.value = vol * 0.25;
+
+        noiseNode.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+        noiseNode.start();
+      } catch (e) {}
+    }
+
+    function stopNoise() {
+      try {
+        if (noiseNode) {
+          noiseNode.stop();
+          noiseNode.disconnect();
+          noiseNode = null;
+        }
+      } catch (e) {}
+    }
+
+    function playChime() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(587.33, audioCtx.currentTime);
+        osc.frequency.setValueAtTime(880, audioCtx.currentTime + 0.15);
+        g.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.5);
+        osc.connect(g);
+        g.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.5);
+      } catch (e) {}
+    }
+
+    function getPass(id) {
+      return state.passes[id] || 0;
+    }
+
+    function isDone(id) {
+      return getPass(id) >= 1;
+    }
+
+    function recordHistoryItem(id, completedNow) {
+      const today = getTodayIso();
+      if (!state.history[today]) state.history[today] = { doneIds: [], pomos: 0 };
+      const list = state.history[today].doneIds || [];
+      if (completedNow) {
+        if (!list.includes(id)) list.push(id);
+      } else {
+        state.history[today].doneIds = list.filter(x => x !== id);
+      }
+    }
+
+    function setPass(id, level) {
+      const wasDone = isDone(id);
+      if (level <= 0) {
+        delete state.passes[id];
+        if (wasDone) recordHistoryItem(id, false);
+      } else {
+        state.passes[id] = Math.min(3, level);
+        if (!wasDone) recordHistoryItem(id, true);
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.passes) {
+            state.passes = parsed.passes;
+          } else if (parsed.completed) {
+            Object.keys(parsed.completed).forEach(id => {
+              if (parsed.completed[id]) state.passes[id] = 1;
+            });
+          }
+          state.flagged = parsed.flagged || {};
+          state.notes = parsed.notes || {};
+          state.tags = parsed.tags || {};
+          state.customTagList = Array.isArray(parsed.customTagList) && parsed.customTagList.length ? parsed.customTagList : [...DEFAULT_TAGS];
+          state.schedule = parsed.schedule || {};
+          state.pomodoros = parsed.pomodoros || {};
+          state.history = parsed.history || {};
+          state.updatedAt = parsed.updatedAt || 0;
+          state.cloudUrl = parsed.cloudUrl || "";
+          state.cloudKey = parsed.cloudKey || "";
+          state.darkMode = !!parsed.darkMode;
+          state.reminderTime = parsed.reminderTime || "20:00";
+          state.notifications = Array.isArray(parsed.notifications) ? parsed.notifications : [];
+          state.examDate = parsed.examDate || DEFAULT_EXAM_DATE;
+          state.collapsedSubjects = parsed.collapsedSubjects || {};
+        }
+      } catch (e) {}
+      document.getElementById('exam-date-input').value = state.examDate;
+    }
+
+    function saveState(skipCloud) {
+      state.updatedAt = Date.now();
+      try {
+        const completedCompat = {};
+        Object.keys(state.passes).forEach(id => {
+          if (state.passes[id] >= 1) completedCompat[id] = true;
+        });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          completed: completedCompat,
+          passes: state.passes,
+          flagged: state.flagged,
+          notes: state.notes,
+          tags: state.tags,
+          customTagList: state.customTagList,
+          schedule: state.schedule,
+          pomodoros: state.pomodoros,
+          history: state.history,
+          updatedAt: state.updatedAt,
+          cloudUrl: state.cloudUrl,
+          cloudKey: state.cloudKey,
+          darkMode: state.darkMode,
+          reminderTime: state.reminderTime,
+          notifications: state.notifications.slice(0, 20),
+          examDate: state.examDate,
+          collapsedSubjects: state.collapsedSubjects
+        }));
+      } catch (e) {}
+      if (!skipCloud && state.cloudUrl) scheduleCloudPush();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+
+    function getAllItems() {
+      const list = [];
+      CURRICULUM.forEach(mod => {
+        mod.subjects.forEach(sub => {
+          sub.groups.forEach(grp => {
+            grp.items.forEach(item => {
+              list.push({ ...item, moduleId: mod.id, moduleCode: mod.code, moduleColor: mod.color, subjectId: sub.id, subjectName: sub.name, type: grp.type });
+            });
+          });
+        });
+      });
+      return list;
+    }
+
+    function getDaysBetween(startIso, endIso) {
+      const days = [];
+      const start = new Date(startIso + 'T00:00:00');
+      const end = new Date(endIso + 'T00:00:00');
+      if (isNaN(start) || isNaN(end) || end < start) return [startIso];
+      const cur = new Date(start);
+      let guard = 0;
+      while (cur <= end && guard < 180) {
+        days.push(toIsoDate(cur));
+        cur.setDate(cur.getDate() + 1);
+        guard++;
+      }
+      return days;
+    }
+
+    function getDaysLeftCount() {
+      const today = new Date(getTodayIso() + 'T00:00:00');
+      const exam = new Date(state.examDate + 'T00:00:00');
+      if (isNaN(exam)) return 1;
+      const diff = Math.ceil((exam - today) / (1000 * 60 * 60 * 24)) + 1;
+      return Math.max(1, diff);
+    }
+
+    function formatDisplayDate(iso) {
+      const d = new Date(iso + 'T00:00:00');
+      if (isNaN(d)) return iso;
+      return d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+    }
+
+    function updatePomodoroUI() {
+      const mins = String(Math.floor(pomo.secondsLeft / 60)).padStart(2, '0');
+      const secs = String(pomo.secondsLeft % 60).padStart(2, '0');
+      document.getElementById('pomo-time').textContent = `${mins}:${secs}`;
+      const badge = document.getElementById('pomo-phase-badge');
+      badge.textContent = pomo.phase === 'focus' ? 'Focus' : 'Break';
+      badge.className = pomo.phase === 'focus'
+        ? 'px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-md bg-indigo-500/20 text-indigo-300 border border-indigo-400/30'
+        : 'px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
+      document.getElementById('btn-pomo-toggle').textContent = pomo.running ? 'Pause' : 'Start';
+
+      document.querySelectorAll('.pomo-preset-btn').forEach(btn => {
+        const active = Number(btn.dataset.pomoPreset) === pomo.presetFocus;
+        btn.className = `pomo-preset-btn px-2 py-0.5 rounded-md ${active ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:text-white'}`;
+      });
+
+      const activeEl = document.getElementById('pomo-active-task');
+      if (pomo.activeItemId) {
+        const found = getAllItems().find(i => i.id === pomo.activeItemId);
+        activeEl.textContent = found ? `${found.subjectName}: ${found.title}` : 'Active topic';
+      } else {
+        activeEl.textContent = 'No topic selected — click Focus on any item';
+      }
+    }
+
+    function startPomodoroFor(itemId) {
+      pomo.activeItemId = itemId;
+      pomo.phase = 'focus';
+      pomo.secondsLeft = pomo.presetFocus * 60;
+      if (!pomo.running) togglePomodoro();
+      else updatePomodoroUI();
+      showToast('Focus timer started');
+    }
+
+    function togglePomodoro() {
+      if (pomo.running) {
+        clearInterval(pomo.timerId);
+        pomo.running = false;
+      } else {
+        pomo.running = true;
+        pomo.timerId = setInterval(() => {
+          if (pomo.secondsLeft > 0) {
+            pomo.secondsLeft--;
+            updatePomodoroUI();
+          } else {
+            playChime();
+            if (pomo.phase === 'focus') {
+              const today = getTodayIso();
+              if (!state.history[today]) state.history[today] = { doneIds: [], pomos: 0 };
+              state.history[today].pomos = (state.history[today].pomos || 0) + 1;
+              if (pomo.activeItemId) {
+                state.pomodoros[pomo.activeItemId] = (state.pomodoros[pomo.activeItemId] || 0) + 1;
+              }
+              saveState();
+              renderAll();
+              pomo.phase = 'break';
+              pomo.secondsLeft = pomo.presetBreak * 60;
+              showToast('Focus complete! Time for a break.');
+              addNotification('Pomodoro Complete', 'Focus session finished! Take a short break.', true);
+              if (typeof confetti === 'function') confetti({ particleCount: 45, spread: 60, origin: { y: 0.7 } });
+            } else {
+              pomo.phase = 'focus';
+              pomo.secondsLeft = pomo.presetFocus * 60;
+              showToast('Break over! Ready to focus.');
+            }
+            updatePomodoroUI();
+          }
+        }, 1000);
+      }
+      updatePomodoroUI();
+    }
+
+    function updateSummary() {
+      const all = getAllItems();
+      const total = all.length;
+      const done = all.filter(i => isDone(i.id)).length;
+      const remaining = total - done;
+      const daysLeft = getDaysLeftCount();
+      const dailyTarget = remaining === 0 ? 0 : (remaining / daysLeft).toFixed(1);
+
+      const lecs = all.filter(i => i.type === 'Lecture');
+      const pracs = all.filter(i => i.type === 'Practical');
+      const lecsDone = lecs.filter(i => isDone(i.id)).length;
+      const pracsDone = pracs.filter(i => isDone(i.id)).length;
+      const flaggedCount = all.filter(i => state.flagged[i.id]).length;
+      const pomoTotal = Object.values(state.pomodoros).reduce((a, b) => a + b, 0);
+
+      const pass1 = all.filter(i => getPass(i.id) === 1).length;
+      const pass2 = all.filter(i => getPass(i.id) === 2).length;
+      const pass3 = all.filter(i => getPass(i.id) === 3).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('overall-pct').textContent = pct + '%';
+      document.getElementById('overall-count').textContent = `${done} of ${total} items`;
+      document.getElementById('overall-bar').style.width = pct + '%';
+      const ringEl = document.getElementById('overall-ring');
+      if (ringEl) ringEl.style.strokeDashoffset = (144.51 * (1 - pct / 100)).toFixed(2);
+      document.getElementById('lec-count').textContent = `${lecsDone}/${lecs.length}`;
+      document.getElementById('prac-count').textContent = `${pracsDone}/${pracs.length}`;
+      document.getElementById('flag-count').textContent = flaggedCount;
+      document.getElementById('pomo-total-count').textContent = pomoTotal;
+      document.getElementById('pass-1-count').textContent = pass1;
+      document.getElementById('pass-2-count').textContent = pass2;
+      document.getElementById('pass-3-count').textContent = pass3;
+      document.getElementById('daily-target-pill').textContent = remaining === 0
+        ? 'All items completed!'
+        : `Daily target: ${dailyTarget} items/day (${daysLeft}d left)`;
+
+      const examBadge = document.getElementById('exam-countdown-badge');
+      const parts = state.examDate.split('-');
+      const formattedExam = parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : state.examDate;
+      examBadge.textContent = `Exam: ${formattedExam} • ${daysLeft}d left`;
+
+      const todayIso = getTodayIso();
+      const todayItems = all.filter(i => state.schedule[i.id] === todayIso);
+      const todayDone = todayItems.filter(i => isDone(i.id)).length;
+      document.getElementById('today-achievement-mini').textContent = `Today: ${todayDone}/${todayItems.length} done`;
+
+      const cardsHtml = CURRICULUM.map(mod => {
+        const modItems = [];
+        mod.subjects.forEach(s => s.groups.forEach(g => modItems.push(...g.items)));
+        const modDone = modItems.filter(i => isDone(i.id)).length;
+        const modRem = modItems.length - modDone;
+        const modPace = modRem === 0 ? 'Done' : `${(modRem / daysLeft).toFixed(1)}/day`;
+        const modPct = modItems.length ? Math.round((modDone / modItems.length) * 100) : 0;
+        const c = COLOR_MAP[mod.color];
+        const active = state.selectedModule === mod.id;
+        return `
+          <button type="button" data-mod="${mod.id}" class="module-card-btn bento-card text-left rounded-2xl p-4 hover:-translate-y-0.5 active:scale-[0.99] ${active ? 'ring-2 ' + c.ring : ''}">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="px-2 py-0.5 text-xs font-bold rounded-md border ${c.badge}">${mod.code}</span>
+              <span class="text-xs font-semibold text-slate-500">${modDone}/${modItems.length}</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2">
+              <div class="text-lg font-bold text-slate-900">${modPct}%</div>
+              <div class="text-[11px] font-medium text-slate-400">${modPace}</div>
+            </div>
+            <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden mt-2">
+              <div class="h-full ${c.bar} rounded-full progress-fill" style="width: ${modPct}%"></div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('module-cards').innerHTML = cardsHtml;
+    }
+
+    function renderUpNext() {
+      const all = getAllItems();
+      const todayIso = getTodayIso();
+      const unchecked = all.filter(i => !isDone(i.id));
+      const sorted = unchecked.sort((a, b) => {
+        const aToday = state.schedule[a.id] === todayIso ? 0 : 1;
+        const bToday = state.schedule[b.id] === todayIso ? 0 : 1;
+        if (aToday !== bToday) return aToday - bToday;
+        const aFlag = state.flagged[a.id] ? 0 : 1;
+        const bFlag = state.flagged[b.id] ? 0 : 1;
+        return aFlag - bFlag;
+      }).slice(0, 4);
+
+      const container = document.getElementById('up-next-list');
+      if (!sorted.length) {
+        container.innerHTML = `<div class="col-span-full text-xs text-emerald-700 font-medium py-2">All 126 curriculum items are completed! Great work.</div>`;
+        return;
+      }
+
+      container.innerHTML = sorted.map(item => {
+        const isToday = state.schedule[item.id] === todayIso;
+        return `
+          <div class="rounded-2xl liquid-pill p-3 flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-1.5 mb-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 truncate">${escapeHtml(item.subjectName)} • ${item.type}</span>
+                ${isToday ? `<span class="px-1.5 py-0.5 text-[10px] font-semibold rounded bg-indigo-100 text-indigo-700 shrink-0">Today</span>` : ''}
+              </div>
+              <div class="text-xs font-semibold text-slate-800 line-clamp-2">${item.num}. ${escapeHtml(item.title)}</div>
+            </div>
+            <div class="flex items-center gap-1.5 pt-1">
+              <button type="button" data-quick-done="${item.id}" class="flex-1 px-2 py-1 text-[11px] font-semibold rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 transition">
+                Mark 1st Pass
+              </button>
+              <button type="button" data-focus-item="${item.id}" class="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition">
+                Focus
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateFilterButtons() {
+      document.querySelectorAll('.filter-type-btn').forEach(btn => {
+        const active = btn.dataset.type === state.typeFilter;
+        btn.className = `filter-type-btn px-2.5 py-1 text-xs font-medium rounded-lg transition ${
+          active ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+        }`;
+      });
+      document.querySelectorAll('.filter-status-btn').forEach(btn => {
+        const active = btn.dataset.status === state.statusFilter;
+        btn.className = `filter-status-btn px-2.5 py-1 text-xs font-medium rounded-lg transition ${
+          active ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+        }`;
+      });
+      document.querySelectorAll('.view-tab-btn').forEach(btn => {
+        const active = btn.dataset.view === state.activeView;
+        btn.className = `view-tab-btn px-4 py-2 text-xs font-semibold rounded-full transition ${
+          active ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+        }`;
+      });
+
+      const tagContainer = document.getElementById('tag-filters');
+      const tagButtons = ['all', ...state.customTagList].map(tag => {
+        const active = state.tagFilter === tag;
+        return `<button type="button" data-tag-filter="${escapeHtml(tag)}" class="px-2.5 py-1 text-xs font-medium rounded-lg transition ${
+          active ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+        }">${tag === 'all' ? 'All Tags' : escapeHtml(tag)}</button>`;
+      }).join('');
+      tagContainer.innerHTML = `<span class="text-xs font-medium text-slate-400 mr-1">Tags:</span>${tagButtons}`;
+    }
+
+    function itemMatches(item, subjectName, type) {
+      if (state.typeFilter !== 'all' && type !== state.typeFilter) return false;
+      const pass = getPass(item.id);
+      const done = pass >= 1;
+      const isFlagged = !!state.flagged[item.id];
+      if (state.statusFilter === 'todo' && done) return false;
+      if (state.statusFilter === 'done' && !done) return false;
+      if (state.statusFilter === 'pass1' && pass !== 1) return false;
+      if (state.statusFilter === 'pass2' && pass !== 2) return false;
+      if (state.statusFilter === 'pass3' && pass !== 3) return false;
+      if (state.statusFilter === 'flagged' && !isFlagged) return false;
+
+      const itemTags = state.tags[item.id] || [];
+      if (state.tagFilter !== 'all' && !itemTags.includes(state.tagFilter)) return false;
+
+      if (state.search.trim()) {
+        const q = state.search.trim().toLowerCase();
+        const hay = `${item.title} ${subjectName} ${type} ${itemTags.join(' ')}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }
+
+    function renderCurriculum() {
+      const container = document.getElementById('curriculum-container');
+      const emptyState = document.getElementById('empty-state');
+      let html = '';
+      let visibleCount = 0;
+
+      CURRICULUM.forEach(mod => {
+        if (state.selectedModule !== 'all' && state.selectedModule !== mod.id) return;
+        const c = COLOR_MAP[mod.color];
+        let subjectsHtml = '';
+
+        mod.subjects.forEach(sub => {
+          const allSubItems = [];
+          sub.groups.forEach(g => allSubItems.push(...g.items));
+          const subDone = allSubItems.filter(i => isDone(i.id)).length;
+          const subPct = allSubItems.length ? Math.round((subDone / allSubItems.length) * 100) : 0;
+          const subPomos = allSubItems.reduce((sum, i) => sum + (state.pomodoros[i.id] || 0), 0);
+
+          let groupsHtml = '';
+          let subVisibleItems = 0;
+
+          sub.groups.forEach(grp => {
+            const filtered = grp.items.filter(item => itemMatches(item, sub.name, grp.type));
+            if (!filtered.length) return;
+            subVisibleItems += filtered.length;
+            visibleCount += filtered.length;
+
+            const grpAllDone = grp.items.every(i => isDone(i.id));
+            const grpIds = grp.items.map(i => i.id).join(',');
+
+            const itemsHtml = filtered.map(item => {
+              const pass = getPass(item.id);
+              const checked = pass >= 1;
+              const passMeta = PASS_META[pass];
+              const flagged = !!state.flagged[item.id];
+              const note = state.notes[item.id] || '';
+              const noteOpen = !!state.openNotes[item.id];
+              const tagOpen = !!state.openTagEditor[item.id];
+              const itemTags = state.tags[item.id] || [];
+              const schedDate = state.schedule[item.id] || '';
+              const itemPomos = state.pomodoros[item.id] || 0;
+
+              return `
+                <div class="group border-t border-slate-100 first:border-t-0">
+                  <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 px-4 py-2.5 hover:bg-slate-50/80 transition ${checked ? 'bg-slate-50/50' : ''}">
+                    <div class="flex items-start sm:items-center gap-3 flex-1 min-w-0">
+                      <input type="checkbox" data-toggle="${item.id}" ${checked ? 'checked' : ''} aria-label="${escapeHtml(item.title)}" class="mt-0.5 sm:mt-0 w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer shrink-0" />
+                      <div class="flex-1 min-w-0 cursor-pointer" data-row-toggle="${item.id}">
+                        <div class="flex flex-wrap items-center gap-2">
+                          <span class="text-xs font-semibold text-slate-400 w-5 shrink-0">${item.num}.</span>
+                          <span class="text-sm font-medium ${checked ? 'line-through text-slate-400' : 'text-slate-800'}">${escapeHtml(item.title)}</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-1 pl-7">
+                          ${itemTags.map(t => `<span class="px-1.5 py-0.5 text-[10px] font-semibold rounded bg-slate-100 text-slate-600 border border-slate-200">${escapeHtml(t)}</span>`).join('')}
+                          ${schedDate ? `<span class="px-1.5 py-0.5 text-[10px] font-medium rounded bg-indigo-50 text-indigo-700">${formatDisplayDate(schedDate)}</span>` : ''}
+                          ${itemPomos ? `<span class="px-1.5 py-0.5 text-[10px] font-medium rounded bg-purple-50 text-purple-700">${itemPomos} pomo</span>` : ''}
+                        </div>
+                        ${note && !noteOpen ? `<p class="text-xs text-slate-500 mt-1 pl-7 truncate">${escapeHtml(note)}</p>` : ''}
+                      </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-1.5 pl-7 sm:pl-0 shrink-0">
+                      <button type="button" data-cycle-pass="${item.id}" title="Click to advance study pass" class="px-2 py-0.5 text-[11px] font-semibold rounded-md border transition ${passMeta.cls}">
+                        ${passMeta.label}
+                      </button>
+                      <button type="button" data-focus-item="${item.id}" title="Start Pomodoro for this topic" class="px-2 py-0.5 text-[11px] font-medium rounded-md bg-slate-100 text-slate-700 hover:bg-indigo-600 hover:text-white transition">
+                        Focus
+                      </button>
+                      <input type="date" data-sched-date="${item.id}" value="${schedDate}" max="${state.examDate}" title="Schedule date" class="text-[11px] px-1.5 py-0.5 rounded-md border border-slate-200 bg-white text-slate-600 w-28" />
+                      <button type="button" data-tag-toggle="${item.id}" title="Manage tags" class="p-1.5 rounded-lg transition ${itemTags.length || tagOpen ? 'text-slate-700 bg-slate-100' : 'text-slate-300 hover:text-slate-700 hover:bg-slate-100'}">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+                      </button>
+                      <button type="button" data-flag="${item.id}" title="Flag for review" class="p-1.5 rounded-lg transition ${flagged ? 'text-amber-500 bg-amber-50' : 'text-slate-300 hover:text-amber-500 hover:bg-slate-100'}">
+                        <svg class="w-4 h-4" fill="${flagged ? 'currentColor' : 'none'}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+                      </button>
+                      <button type="button" data-note-toggle="${item.id}" title="Add study note" class="p-1.5 rounded-lg transition ${note || noteOpen ? 'text-indigo-600 bg-indigo-50' : 'text-slate-300 hover:text-indigo-600 hover:bg-slate-100'}">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                  ${tagOpen ? `
+                    <div class="px-4 pb-2.5 pl-11 flex flex-wrap items-center gap-1.5">
+                      ${state.customTagList.map(t => {
+                        const has = itemTags.includes(t);
+                        return `<button type="button" data-toggle-item-tag="${item.id}" data-tag-name="${escapeHtml(t)}" class="px-2 py-0.5 text-[11px] font-medium rounded-md border transition ${
+                          has ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
+                        }">${has ? '✓ ' : '+ '}${escapeHtml(t)}</button>`;
+                      }).join('')}
+                      <div class="inline-flex items-center gap-1 ml-1">
+                        <input type="text" data-new-tag-input="${item.id}" placeholder="New tag..." class="text-[11px] px-2 py-0.5 rounded-md border border-slate-200 w-24 focus:outline-none focus:ring-1 focus:ring-indigo-500" />
+                        <button type="button" data-add-custom-tag="${item.id}" class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-indigo-600 text-white hover:bg-indigo-700">Add</button>
+                      </div>
+                    </div>
+                  ` : ''}
+                  ${noteOpen ? `
+                    <div class="px-4 pb-3 pl-11">
+                      <textarea data-note-input="${item.id}" rows="2" placeholder="Add study notes, high-yield points, or page numbers..." class="w-full text-xs p-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">${escapeHtml(note)}</textarea>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('');
+
+            groupsHtml += `
+              <div class="border-t border-slate-100">
+                <div class="flex items-center justify-between px-4 py-2 bg-slate-50/80">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">${grp.label} (${filtered.length})</span>
+                  <button type="button" data-bulk-ids="${grpIds}" data-bulk-done="${grpAllDone ? '0' : '1'}" class="text-xs font-medium text-indigo-600 hover:text-indigo-800 transition">
+                    ${grpAllDone ? 'Uncheck all' : 'Check all'}
+                  </button>
+                </div>
+                <div>${itemsHtml}</div>
+              </div>
+            `;
+          });
+
+          if (!subVisibleItems) return;
+          const collapsed = !!state.collapsedSubjects[sub.id];
+
+          subjectsHtml += `
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+              <button type="button" data-collapse="${sub.id}" class="w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left hover:bg-slate-50 transition">
+                <div class="flex items-center gap-3 min-w-0">
+                  <svg class="w-4 h-4 text-slate-400 transition-transform ${collapsed ? '-rotate-90' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                  </svg>
+                  <span class="text-base font-bold text-slate-900">${sub.name}</span>
+                  ${subPomos ? `<span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-purple-50 text-purple-700">${subPomos} pomos</span>` : ''}
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span class="text-xs font-semibold text-slate-500">${subDone}/${allSubItems.length}</span>
+                  <div class="w-20 h-2 bg-slate-100 rounded-full overflow-hidden hidden sm:block">
+                    <div class="h-full ${c.bar} rounded-full progress-fill" style="width: ${subPct}%"></div>
+                  </div>
+                </div>
+              </button>
+              <div class="${collapsed ? 'hidden' : ''}">
+                ${groupsHtml}
+              </div>
+            </div>
+          `;
+        });
+
+        if (!subjectsHtml) return;
+        html += `
+          <section class="space-y-3">
+            <div class="flex items-center justify-between px-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 text-xs font-bold rounded-md border ${c.badge}">${mod.code}</span>
+                <span class="text-xs font-medium text-slate-400">${mod.term}</span>
+              </div>
+              ${state.selectedModule === mod.id ? `<button type="button" id="btn-show-all-modules" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800">Show all modules</button>` : ''}
+            </div>
+            <div class="space-y-3">${subjectsHtml}</div>
+          </section>
+        `;
+      });
+
+      container.innerHTML = html;
+      emptyState.classList.toggle('hidden', visibleCount > 0);
+    }
+
+    function renderPlanner() {
+      const todayIso = getTodayIso();
+      const days = getDaysBetween(todayIso, state.examDate);
+      if (!days.includes(state.selectedPlannerDate)) {
+        state.selectedPlannerDate = days[0];
+      }
+
+      const all = getAllItems();
+      const stripEl = document.getElementById('planner-day-strip');
+      stripEl.innerHTML = days.map(dayIso => {
+        const dayItems = all.filter(i => state.schedule[i.id] === dayIso);
+        const dayDone = dayItems.filter(i => isDone(i.id)).length;
+        const pct = dayItems.length ? Math.round((dayDone / dayItems.length) * 100) : 0;
+        const active = state.selectedPlannerDate === dayIso;
+        const isToday = dayIso === todayIso;
+        const isExam = dayIso === state.examDate;
+        return `
+          <button type="button" data-planner-day="${dayIso}" class="shrink-0 w-28 text-left rounded-xl border p-2.5 transition ${
+            active ? 'border-indigo-600 bg-indigo-50/70 ring-1 ring-indigo-500' : 'border-slate-200 bg-white hover:bg-slate-50'
+          }">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-bold ${active ? 'text-indigo-700' : 'text-slate-700'}">${isToday ? 'Today' : formatDisplayDate(dayIso)}</span>
+              ${isExam ? `<span class="text-[9px] font-bold uppercase px-1 rounded bg-rose-100 text-rose-700">Exam</span>` : ''}
+            </div>
+            <div class="text-xs font-semibold text-slate-500 mt-1">${dayDone}/${dayItems.length} done</div>
+            <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden mt-1.5">
+              <div class="h-full bg-emerald-500 rounded-full progress-fill" style="width: ${pct}%"></div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const selDay = state.selectedPlannerDate;
+      const selItems = all.filter(i => state.schedule[i.id] === selDay);
+      const selDone = selItems.filter(i => isDone(i.id)).length;
+      const selPct = selItems.length ? Math.round((selDone / selItems.length) * 100) : 0;
+
+      document.getElementById('planner-day-title').textContent = selDay === todayIso
+        ? `Today (${formatDisplayDate(selDay)})`
+        : formatDisplayDate(selDay);
+      document.getElementById('planner-day-stats').textContent = `${selDone} of ${selItems.length} completed (${selPct}%)`;
+      document.getElementById('planner-day-bar').style.width = `${selPct}%`;
+
+      // Populate dropdown with unscheduled or remaining items
+      const selectEl = document.getElementById('planner-add-select');
+      const unscheduled = all.filter(i => state.schedule[i.id] !== selDay && !isDone(i.id));
+      selectEl.innerHTML = `<option value="">+ Assign an item to ${formatDisplayDate(selDay)}...</option>` +
+        unscheduled.map(i => `<option value="${i.id}">${escapeHtml(i.subjectName)} (${i.type} ${i.num}): ${escapeHtml(i.title)}</option>`).join('');
+
+      const listEl = document.getElementById('planner-day-items');
+      if (!selItems.length) {
+        listEl.innerHTML = `<div class="p-8 text-center text-xs text-slate-500">No items scheduled for this day yet. Use <strong>Auto-Distribute Remaining</strong> or add items above.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = selItems.map(item => {
+        const checked = isDone(item.id);
+        const passMeta = PASS_META[getPass(item.id)];
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-4 sm:px-5 py-3 border-t border-slate-100 first:border-t-0 hover:bg-slate-50/70">
+            <div class="flex items-center gap-3 min-w-0">
+              <input type="checkbox" data-planner-toggle="${item.id}" ${checked ? 'checked' : ''} class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer shrink-0" />
+              <div class="min-w-0">
+                <div class="text-[11px] font-semibold text-slate-400">${escapeHtml(item.moduleCode)} • ${escapeHtml(item.subjectName)} • ${item.type} ${item.num}</div>
+                <div class="text-sm font-medium ${checked ? 'line-through text-slate-400' : 'text-slate-800'} truncate">${escapeHtml(item.title)}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 pl-7 sm:pl-0 shrink-0">
+              <button type="button" data-cycle-pass="${item.id}" class="px-2 py-0.5 text-[11px] font-semibold rounded-md border ${passMeta.cls}">${passMeta.label}</button>
+              <button type="button" data-focus-item="${item.id}" class="px-2 py-0.5 text-[11px] font-medium rounded-md bg-slate-100 text-slate-700 hover:bg-indigo-600 hover:text-white transition">Focus</button>
+              <button type="button" data-unschedule="${item.id}" class="px-2 py-0.5 text-[11px] font-medium rounded-md text-rose-600 hover:bg-rose-50 transition">Remove</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderHistoryLog() {
+      const el = document.getElementById('planner-history-log');
+      if (!el) return;
+      const dates = Object.keys(state.history).sort((a, b) => b.localeCompare(a));
+      if (!dates.length) {
+        el.innerHTML = '<p class="text-xs text-slate-400">No study activity logged yet. Complete an item or Pomodoro session to start your history.</p>';
+        return;
+      }
+      el.innerHTML = dates.map(d => {
+        const entry = state.history[d] || {};
+        const count = (entry.doneIds || []).length;
+        const pomos = entry.pomos || 0;
+        return `
+          <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+            <span class="font-semibold text-slate-700">${formatDisplayDate(d)}</span>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 font-medium">${count} completed</span>
+              <span class="px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 font-medium">${pomos} pomos</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      updateSummary();
+      renderUpNext();
+      updateFilterButtons();
+      document.getElementById('view-curriculum').classList.toggle('hidden', state.activeView !== 'curriculum');
+      document.getElementById('view-planner').classList.toggle('hidden', state.activeView !== 'planner');
+      renderCurriculum();
+      renderPlanner();
+      renderHistoryLog();
+      updatePomodoroUI();
+    }
+
+    // View tabs
+    document.querySelectorAll('.view-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeView = btn.dataset.view;
+        renderAll();
+      });
+    });
+
+    // Exam date
+    document.getElementById('exam-date-input').addEventListener('change', e => {
+      if (e.target.value) {
+        state.examDate = e.target.value;
+        saveState();
+        renderAll();
+      }
+    });
+
+    // Pomodoro & Noise controls
+    document.getElementById('btn-pomo-toggle').addEventListener('click', togglePomodoro);
+    document.getElementById('btn-pomo-reset').addEventListener('click', () => {
+      clearInterval(pomo.timerId);
+      pomo.running = false;
+      pomo.phase = 'focus';
+      pomo.secondsLeft = pomo.presetFocus * 60;
+      updatePomodoroUI();
+    });
+    document.getElementById('btn-pomo-skip').addEventListener('click', () => {
+      pomo.phase = pomo.phase === 'focus' ? 'break' : 'focus';
+      pomo.secondsLeft = (pomo.phase === 'focus' ? pomo.presetFocus : pomo.presetBreak) * 60;
+      updatePomodoroUI();
+    });
+    document.querySelectorAll('.pomo-preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = Number(btn.dataset.pomoPreset);
+        pomo.presetFocus = val;
+        pomo.presetBreak = val === 50 ? 10 : 5;
+        clearInterval(pomo.timerId);
+        pomo.running = false;
+        pomo.phase = 'focus';
+        pomo.secondsLeft = pomo.presetFocus * 60;
+        updatePomodoroUI();
+      });
+    });
+    document.getElementById('noise-select').addEventListener('change', e => startNoise(e.target.value));
+    document.getElementById('noise-volume').addEventListener('input', e => {
+      if (gainNode) gainNode.gain.value = (Number(e.target.value) / 100) * 0.25;
+    });
+
+    // Up Next Queue actions
+    document.getElementById('up-next-list').addEventListener('click', e => {
+      const doneBtn = e.target.closest('[data-quick-done]');
+      if (doneBtn) {
+        setPass(doneBtn.dataset.quickDone, 1);
+        saveState();
+        renderAll();
+        return;
+      }
+      const focusBtn = e.target.closest('[data-focus-item]');
+      if (focusBtn) {
+        startPomodoroFor(focusBtn.dataset.focusItem);
+      }
+    });
+
+    // Module cards & filters
+    document.getElementById('module-cards').addEventListener('click', e => {
+      const btn = e.target.closest('.module-card-btn');
+      if (!btn) return;
+      const modId = btn.dataset.mod;
+      state.selectedModule = state.selectedModule === modId ? 'all' : modId;
+      renderAll();
+    });
+
+    document.getElementById('type-filters').addEventListener('click', e => {
+      const btn = e.target.closest('.filter-type-btn');
+      if (!btn) return;
+      state.typeFilter = btn.dataset.type;
+      renderAll();
+    });
+
+    document.getElementById('status-filters').addEventListener('click', e => {
+      const btn = e.target.closest('.filter-status-btn');
+      if (!btn) return;
+      state.statusFilter = btn.dataset.status;
+      renderAll();
+    });
+
+    document.getElementById('tag-filters').addEventListener('click', e => {
+      const btn = e.target.closest('[data-tag-filter]');
+      if (!btn) return;
+      state.tagFilter = btn.dataset.tagFilter;
+      renderAll();
+    });
+
+    const searchInput = document.getElementById('search-input');
+    const clearSearchBtn = document.getElementById('btn-clear-search');
+    searchInput.addEventListener('input', () => {
+      state.search = searchInput.value;
+      clearSearchBtn.classList.toggle('hidden', !state.search);
+      renderCurriculum();
+    });
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      state.search = '';
+      clearSearchBtn.classList.add('hidden');
+      renderCurriculum();
+    });
+
+    document.getElementById('btn-expand-all').addEventListener('click', () => {
+      state.collapsedSubjects = {};
+      saveState();
+      renderCurriculum();
+    });
+
+    document.getElementById('btn-collapse-all').addEventListener('click', () => {
+      CURRICULUM.forEach(m => m.subjects.forEach(s => { state.collapsedSubjects[s.id] = true; }));
+      saveState();
+      renderCurriculum();
+    });
+
+    document.getElementById('btn-reset-filters').addEventListener('click', () => {
+      state.selectedModule = 'all';
+      state.typeFilter = 'all';
+      state.statusFilter = 'all';
+      state.tagFilter = 'all';
+      state.search = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderAll();
+    });
+
+    // Curriculum item interactions
+    document.getElementById('curriculum-container').addEventListener('click', e => {
+      if (e.target.id === 'btn-show-all-modules') {
+        state.selectedModule = 'all';
+        renderAll();
+        return;
+      }
+      const collapseBtn = e.target.closest('[data-collapse]');
+      if (collapseBtn) {
+        const subId = collapseBtn.dataset.collapse;
+        state.collapsedSubjects[subId] = !state.collapsedSubjects[subId];
+        saveState();
+        renderCurriculum();
+        return;
+      }
+      const bulkBtn = e.target.closest('[data-bulk-ids]');
+      if (bulkBtn) {
+        const ids = bulkBtn.dataset.bulkIds.split(',');
+        const markDone = bulkBtn.dataset.bulkDone === '1';
+        ids.forEach(id => setPass(id, markDone ? 1 : 0));
+        saveState();
+        renderAll();
+        return;
+      }
+      const cyclePassBtn = e.target.closest('[data-cycle-pass]');
+      if (cyclePassBtn) {
+        const id = cyclePassBtn.dataset.cyclePass;
+        setPass(id, (getPass(id) + 1) % 4);
+        saveState();
+        renderAll();
+        return;
+      }
+      const focusBtn = e.target.closest('[data-focus-item]');
+      if (focusBtn) {
+        startPomodoroFor(focusBtn.dataset.focusItem);
+        return;
+      }
+      const tagToggle = e.target.closest('[data-tag-toggle]');
+      if (tagToggle) {
+        const id = tagToggle.dataset.tagToggle;
+        state.openTagEditor[id] = !state.openTagEditor[id];
+        renderCurriculum();
+        return;
+      }
+      const itemTagBtn = e.target.closest('[data-toggle-item-tag]');
+      if (itemTagBtn) {
+        const id = itemTagBtn.dataset.toggleItemTag;
+        const tag = itemTagBtn.dataset.tagName;
+        const list = state.tags[id] || [];
+        if (list.includes(tag)) {
+          state.tags[id] = list.filter(t => t !== tag);
+          if (!state.tags[id].length) delete state.tags[id];
+        } else {
+          state.tags[id] = [...list, tag];
+        }
+        saveState();
+        renderAll();
+        return;
+      }
+      const addCustomBtn = e.target.closest('[data-add-custom-tag]');
+      if (addCustomBtn) {
+        const id = addCustomBtn.dataset.addCustomTag;
+        const inp = document.querySelector(`[data-new-tag-input="${id}"]`);
+        const val = inp ? inp.value.trim() : '';
+        if (val) {
+          if (!state.customTagList.includes(val)) state.customTagList.push(val);
+          const list = state.tags[id] || [];
+          if (!list.includes(val)) state.tags[id] = [...list, val];
+          saveState();
+          renderAll();
+        }
+        return;
+      }
+      const flagBtn = e.target.closest('[data-flag]');
+      if (flagBtn) {
+        const id = flagBtn.dataset.flag;
+        if (state.flagged[id]) delete state.flagged[id];
+        else state.flagged[id] = true;
+        saveState();
+        renderAll();
+        return;
+      }
+      const noteToggle = e.target.closest('[data-note-toggle]');
+      if (noteToggle) {
+        const id = noteToggle.dataset.noteToggle;
+        state.openNotes[id] = !state.openNotes[id];
+        renderCurriculum();
+        return;
+      }
+      const rowToggle = e.target.closest('[data-row-toggle]');
+      if (rowToggle) {
+        const id = rowToggle.dataset.rowToggle;
+        setPass(id, isDone(id) ? 0 : 1);
+        saveState();
+        renderAll();
+        return;
+      }
+    });
+
+    document.getElementById('curriculum-container').addEventListener('change', e => {
+      const cb = e.target.closest('[data-toggle]');
+      if (cb) {
+        setPass(cb.dataset.toggle, cb.checked ? 1 : 0);
+        saveState();
+        renderAll();
+        return;
+      }
+      const dateInp = e.target.closest('[data-sched-date]');
+      if (dateInp) {
+        const id = dateInp.dataset.schedDate;
+        if (dateInp.value) state.schedule[id] = dateInp.value;
+        else delete state.schedule[id];
+        saveState();
+        renderAll();
+      }
+    });
+
+    document.getElementById('curriculum-container').addEventListener('input', e => {
+      const ta = e.target.closest('[data-note-input]');
+      if (ta) {
+        const id = ta.dataset.noteInput;
+        if (ta.value.trim()) state.notes[id] = ta.value;
+        else delete state.notes[id];
+        saveState();
+      }
+    });
+
+    // Planner events
+    document.getElementById('planner-day-strip').addEventListener('click', e => {
+      const btn = e.target.closest('[data-planner-day]');
+      if (!btn) return;
+      state.selectedPlannerDate = btn.dataset.plannerDay;
+      renderPlanner();
+    });
+
+    document.getElementById('btn-auto-distribute').addEventListener('click', () => {
+      const days = getDaysBetween(getTodayIso(), state.examDate);
+      const remaining = getAllItems().filter(i => !isDone(i.id));
+      if (!remaining.length) {
+        showToast('All items are already completed!');
+        return;
+      }
+      remaining.forEach((item, idx) => {
+        const dayIndex = Math.min(days.length - 1, Math.floor((idx * days.length) / remaining.length));
+        state.schedule[item.id] = days[dayIndex];
+      });
+      saveState();
+      renderAll();
+      showToast(`Distributed ${remaining.length} items across ${days.length} days`);
+    });
+
+    document.getElementById('btn-clear-schedule').addEventListener('click', () => {
+      state.schedule = {};
+      saveState();
+      renderAll();
+      showToast('Schedule cleared');
+    });
+
+    document.getElementById('btn-planner-add').addEventListener('click', () => {
+      const val = document.getElementById('planner-add-select').value;
+      if (!val) return;
+      state.schedule[val] = state.selectedPlannerDate;
+      saveState();
+      renderAll();
+      showToast('Item added to day');
+    });
+
+    document.getElementById('planner-day-items').addEventListener('click', e => {
+      const cycleBtn = e.target.closest('[data-cycle-pass]');
+      if (cycleBtn) {
+        const id = cycleBtn.dataset.cyclePass;
+        setPass(id, (getPass(id) + 1) % 4);
+        saveState();
+        renderAll();
+        return;
+      }
+      const focusBtn = e.target.closest('[data-focus-item]');
+      if (focusBtn) {
+        startPomodoroFor(focusBtn.dataset.focusItem);
+        return;
+      }
+      const unschedBtn = e.target.closest('[data-unschedule]');
+      if (unschedBtn) {
+        delete state.schedule[unschedBtn.dataset.unschedule];
+        saveState();
+        renderAll();
+      }
+    });
+
+    document.getElementById('planner-day-items').addEventListener('change', e => {
+      const cb = e.target.closest('[data-planner-toggle]');
+      if (cb) {
+        setPass(cb.dataset.plannerToggle, cb.checked ? 1 : 0);
+        saveState();
+        renderAll();
+      }
+    });
+
+    // Export / Import / Reset
+    document.getElementById('btn-export').addEventListener('click', () => {
+      const payload = JSON.stringify({
+        passes: state.passes,
+        flagged: state.flagged,
+        notes: state.notes,
+        tags: state.tags,
+        customTagList: state.customTagList,
+        schedule: state.schedule,
+        pomodoros: state.pomodoros,
+        history: state.history,
+        examDate: state.examDate,
+        exportedAt: new Date().toISOString()
+      }, null, 2);
+      const blob = new Blob([payload], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'semester1_progress_backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Progress exported as JSON');
+    });
+
+    document.getElementById('input-import').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          state.passes = parsed.passes || {};
+          if (!parsed.passes && parsed.completed) {
+            Object.keys(parsed.completed).forEach(id => {
+              if (parsed.completed[id]) state.passes[id] = 1;
+            });
+          }
+          state.flagged = parsed.flagged || {};
+          state.notes = parsed.notes || {};
+          state.tags = parsed.tags || {};
+          if (Array.isArray(parsed.customTagList)) state.customTagList = parsed.customTagList;
+          state.schedule = parsed.schedule || {};
+          state.pomodoros = parsed.pomodoros || {};
+          state.history = parsed.history || {};
+          if (parsed.examDate) {
+            state.examDate = parsed.examDate;
+            document.getElementById('exam-date-input').value = state.examDate;
+          }
+          saveState();
+          renderAll();
+          showToast('Progress imported successfully');
+        } catch (err) {
+          showToast('Invalid JSON backup file');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    const resetModal = document.getElementById('reset-modal');
+    document.getElementById('btn-reset').addEventListener('click', () => resetModal.classList.remove('hidden'));
+    document.getElementById('btn-cancel-reset').addEventListener('click', () => resetModal.classList.add('hidden'));
+    document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+      state.passes = {};
+      state.flagged = {};
+      state.notes = {};
+      state.tags = {};
+      state.schedule = {};
+      state.pomodoros = {};
+      state.history = {};
+      state.openNotes = {};
+      state.openTagEditor = {};
+      saveState();
+      resetModal.classList.add('hidden');
+      renderAll();
+      showToast('All progress reset');
+    });
+
+
+    function buildSyncPayload() {
+      return {
+        passes: state.passes,
+        flagged: state.flagged,
+        notes: state.notes,
+        tags: state.tags,
+        customTagList: state.customTagList,
+        schedule: state.schedule,
+        pomodoros: state.pomodoros,
+        history: state.history,
+        examDate: state.examDate
+      };
+    }
+
+    function encodeSyncCode() {
+      const json = JSON.stringify(buildSyncPayload());
+      return btoa(unescape(encodeURIComponent(json)));
+    }
+
+    function applySyncPayload(rawText) {
+      const trimmed = rawText.trim();
+      if (!trimmed) throw new Error('Empty');
+      let jsonStr = trimmed;
+      if (!trimmed.startsWith('{')) {
+        jsonStr = decodeURIComponent(escape(atob(trimmed)));
+      }
+      const parsed = JSON.parse(jsonStr);
+      state.passes = parsed.passes || {};
+      state.flagged = parsed.flagged || {};
+      state.notes = parsed.notes || {};
+      state.tags = parsed.tags || {};
+      if (Array.isArray(parsed.customTagList)) state.customTagList = parsed.customTagList;
+      state.schedule = parsed.schedule || {};
+      state.pomodoros = parsed.pomodoros || {};
+      state.history = parsed.history || {};
+      if (parsed.examDate) {
+        state.examDate = parsed.examDate;
+        document.getElementById('exam-date-input').value = state.examDate;
+      }
+      saveState();
+      renderAll();
+    }
+
+    const syncModal = document.getElementById('sync-modal');
+    document.getElementById('btn-sync-open').addEventListener('click', () => {
+      document.getElementById('sync-export-box').value = encodeSyncCode();
+      syncModal.classList.remove('hidden');
+    });
+    document.getElementById('btn-sync-close').addEventListener('click', () => syncModal.classList.add('hidden'));
+    document.getElementById('btn-copy-sync').addEventListener('click', () => {
+      const box = document.getElementById('sync-export-box');
+      box.value = encodeSyncCode();
+      box.select();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(box.value).catch(() => document.execCommand('copy'));
+        } else {
+          document.execCommand('copy');
+        }
+      } catch (e) {}
+      showToast('Sync Code copied! Paste it on your other device.');
+    });
+    document.getElementById('btn-apply-sync').addEventListener('click', () => {
+      try {
+        applySyncPayload(document.getElementById('sync-import-box').value);
+        document.getElementById('sync-import-box').value = '';
+        syncModal.classList.add('hidden');
+        showToast('Progress restored from Sync Code!');
+      } catch (e) {
+        showToast('Invalid Sync Code');
+      }
+    });
+
+
+    const APPS_SCRIPT_CODE = `function doGet() {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  var val = sheet.getRange('A1').getValue();
+  return ContentService.createTextOutput(val || '{}').setMimeType(ContentService.MimeType.JSON);
+}
+function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  sheet.getRange('A1').setValue(e.postData.contents);
+  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+}`;
+
+    let cloudPushTimer = null;
+
+    function setCloudStatus(mode, label) {
+      const dot = document.getElementById('cloud-status-dot');
+      const txt = document.getElementById('cloud-status-text');
+      if (dot) {
+        dot.className = 'w-2 h-2 rounded-full ' + (
+          mode === 'ok' ? 'bg-emerald-400' :
+          mode === 'syncing' ? 'bg-amber-300 animate-pulse' :
+          mode === 'err' ? 'bg-rose-400' : 'bg-slate-300'
+        );
+      }
+      if (txt) txt.textContent = label;
+    }
+
+    function getEndpointInfo() {
+      const raw = (state.cloudUrl || '').trim().replace(/\/+$/, '');
+      if (!raw.startsWith('https://')) return null;
+      if (raw.includes('firebaseio.com') || raw.includes('firebasedatabase.app')) {
+        const url = raw.endsWith('.json') ? raw : raw + '/sem1_tracker.json';
+        return { kind: 'firebase', url };
+      }
+      if (raw.includes('api.jsonbin.io')) {
+        return { kind: 'jsonbin', url: raw };
+      }
+      return { kind: 'appsscript', url: raw };
+    }
+
+    async function pullFromCloud(showMsg) {
+      const ep = getEndpointInfo();
+      if (!ep) return;
+      setCloudStatus('syncing', 'Syncing...');
+      try {
+        const headers = {};
+        if (ep.kind === 'jsonbin' && state.cloudKey) headers['X-Master-Key'] = state.cloudKey;
+        const res = await fetch(ep.url, { method: 'GET', headers });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const json = await res.json();
+        const remote = ep.kind === 'jsonbin' && json && json.record ? json.record : json;
+        if (remote && remote.updatedAt && remote.updatedAt > (state.updatedAt || 0)) {
+          state.passes = remote.passes || {};
+          state.flagged = remote.flagged || {};
+          state.notes = remote.notes || {};
+          state.tags = remote.tags || {};
+          if (Array.isArray(remote.customTagList)) state.customTagList = remote.customTagList;
+          state.schedule = remote.schedule || {};
+          state.pomodoros = remote.pomodoros || {};
+          state.history = remote.history || {};
+          if (remote.examDate) {
+            state.examDate = remote.examDate;
+            document.getElementById('exam-date-input').value = state.examDate;
+          }
+          state.updatedAt = remote.updatedAt;
+          saveState(true);
+          renderAll();
+          if (showMsg) showToast('Synced latest progress from cloud!');
+        } else if ((!remote || !remote.updatedAt) && (state.updatedAt || 0) > 0) {
+          await pushToCloud();
+        }
+        setCloudStatus('ok', 'Synced');
+      } catch (err) {
+        setCloudStatus('err', 'Sync error');
+        if (showMsg) showToast('Could not reach Cloud Sync URL');
+      }
+    }
+
+    async function pushToCloud() {
+      const ep = getEndpointInfo();
+      if (!ep) return;
+      setCloudStatus('syncing', 'Saving...');
+      try {
+        const payload = { ...buildSyncPayload(), updatedAt: state.updatedAt || Date.now() };
+        const method = (ep.kind === 'firebase' || ep.kind === 'jsonbin') ? 'PUT' : 'POST';
+        const headers = {
+          'Content-Type': ep.kind === 'appsscript' ? 'text/plain;charset=utf-8' : 'application/json'
+        };
+        if (ep.kind === 'jsonbin' && state.cloudKey) headers['X-Master-Key'] = state.cloudKey;
+        const res = await fetch(ep.url, { method, headers, body: JSON.stringify(payload) });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        setCloudStatus('ok', 'Synced');
+      } catch (err) {
+        setCloudStatus('err', 'Sync error');
+      }
+    }
+
+    function scheduleCloudPush() {
+      clearTimeout(cloudPushTimer);
+      cloudPushTimer = setTimeout(() => { pushToCloud(); }, 900);
+    }
+
+    document.getElementById('btn-copy-apps-script').addEventListener('click', () => {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(APPS_SCRIPT_CODE).catch(() => {});
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = APPS_SCRIPT_CODE;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+      } catch (e) {}
+      showToast('Apps Script code copied!');
+    });
+
+    document.getElementById('btn-cloud-connect').addEventListener('click', async () => {
+      const url = document.getElementById('cloud-url-input').value.trim();
+      const key = document.getElementById('cloud-key-input').value.trim();
+      if (!url.startsWith('https://')) {
+        showToast('Enter a valid https:// Firebase, JSONBin, or Apps Script URL');
+        return;
+      }
+      state.cloudUrl = url;
+      state.cloudKey = key;
+      saveState(true);
+      await pullFromCloud(true);
+      await pushToCloud();
+    });
+
+    document.getElementById('btn-cloud-disconnect').addEventListener('click', () => {
+      state.cloudUrl = '';
+      state.cloudKey = '';
+      document.getElementById('cloud-url-input').value = '';
+      document.getElementById('cloud-key-input').value = '';
+      saveState(true);
+      setCloudStatus('off', 'Not connected');
+      showToast('Cloud sync disconnected');
+    });
+
+
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', !!state.darkMode);
+      const sun = document.getElementById('icon-sun');
+      const moon = document.getElementById('icon-moon');
+      if (sun && moon) {
+        sun.classList.toggle('hidden', !state.darkMode);
+        moon.classList.toggle('hidden', !!state.darkMode);
+      }
+    }
+
+    function addNotification(title, body, fireBrowser) {
+      const entry = {
+        id: Date.now() + Math.random(),
+        title,
+        body,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        read: false
+      };
+      state.notifications.unshift(entry);
+      if (state.notifications.length > 20) state.notifications = state.notifications.slice(0, 20);
+      renderNotifications();
+      saveState(true);
+      if (fireBrowser && typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+        try { new Notification(title, { body }); } catch (e) {}
+      }
+    }
+
+    function renderNotifications() {
+      const unread = state.notifications.filter(n => !n.read).length;
+      const badge = document.getElementById('notif-badge');
+      if (badge) {
+        badge.textContent = unread;
+        badge.classList.toggle('hidden', unread === 0);
+      }
+      const listEl = document.getElementById('notif-list');
+      if (!listEl) return;
+      if (!state.notifications.length) {
+        listEl.innerHTML = '<div class="p-5 text-center text-xs text-slate-400">No notifications yet.</div>';
+        return;
+      }
+      listEl.innerHTML = state.notifications.map(n => `
+        <div class="p-3 ${n.read ? 'opacity-65' : 'bg-indigo-50/40'}">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-800">${escapeHtml(n.title)}</span>
+            <span class="text-[10px] text-slate-400">${escapeHtml(n.time)}</span>
+          </div>
+          <p class="text-xs text-slate-600 mt-0.5">${escapeHtml(n.body)}</p>
+        </div>
+      `).join('');
+    }
+
+    function seedDailyNotifications() {
+      const today = getTodayIso();
+      const all = getAllItems();
+      const todayItems = all.filter(i => state.schedule[i.id] === today);
+      const todayRem = todayItems.filter(i => !isDone(i.id)).length;
+      const daysLeft = getDaysLeftCount();
+      if (!state.notifications.some(n => n.title.includes('Exam Countdown'))) {
+        addNotification(`Exam Countdown: ${daysLeft} days left`, `Target exam date: ${state.examDate}. Keep up your daily pace!`, false);
+      }
+      if (todayItems.length && todayRem > 0 && !state.notifications.some(n => n.title.includes("Today's Study Plan"))) {
+        addNotification("Today's Study Plan", `You have ${todayRem} of ${todayItems.length} scheduled items remaining today.`, false);
+      }
+    }
+
+    document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+      state.darkMode = !state.darkMode;
+      applyTheme();
+      saveState(true);
+    });
+
+    const notifPopover = document.getElementById('notif-popover');
+    document.getElementById('btn-notif-open').addEventListener('click', e => {
+      e.stopPropagation();
+      notifPopover.classList.toggle('hidden');
+      renderNotifications();
+    });
+    document.addEventListener('click', e => {
+      if (!notifPopover.classList.contains('hidden') && !notifPopover.contains(e.target) && e.target.id !== 'btn-notif-open') {
+        notifPopover.classList.add('hidden');
+      }
+    });
+    document.getElementById('btn-notif-clear').addEventListener('click', () => {
+      state.notifications.forEach(n => { n.read = true; });
+      saveState(true);
+      renderNotifications();
+    });
+    document.getElementById('btn-enable-browser-notif').addEventListener('click', async () => {
+      if (typeof Notification === 'undefined') {
+        showToast('Browser notifications not supported here — using in-app alerts');
+        return;
+      }
+      try {
+        const perm = await Notification.requestPermission();
+        if (perm === 'granted') {
+          showToast('Desktop notifications enabled!');
+          addNotification('Alerts Enabled', 'You will receive desktop alerts for Pomodoro & study reminders.', true);
+        } else {
+          showToast('Permission declined — using in-app alerts');
+        }
+      } catch (e) {
+        showToast('Using in-app toast & sound alerts');
+      }
+    });
+    document.getElementById('reminder-time-input').addEventListener('change', e => {
+      if (e.target.value) {
+        state.reminderTime = e.target.value;
+        saveState(true);
+        showToast(`Daily reminder set for ${state.reminderTime}`);
+      }
+    });
+
+    setInterval(() => {
+      const now = new Date();
+      const hhmm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+      if (hhmm === state.reminderTime && !seedDailyNotifications._firedToday) {
+        seedDailyNotifications._firedToday = getTodayIso();
+        const rem = getAllItems().filter(i => !isDone(i.id)).length;
+        playChime();
+        addNotification('Daily Study Reminder', `Time to study! ${rem} curriculum items remaining.`, true);
+        showToast('Daily Study Reminder!');
+      }
+    }, 30000);
+
+    try {
+      loadState();
+      if (typeof state.passes !== 'object' || !state.passes) state.passes = {};
+      if (typeof state.flagged !== 'object' || !state.flagged) state.flagged = {};
+      if (typeof state.notes !== 'object' || !state.notes) state.notes = {};
+      if (typeof state.tags !== 'object' || !state.tags) state.tags = {};
+      if (typeof state.schedule !== 'object' || !state.schedule) state.schedule = {};
+      if (typeof state.pomodoros !== 'object' || !state.pomodoros) state.pomodoros = {};
+      if (typeof state.history !== 'object' || !state.history) state.history = {};
+      if (!Array.isArray(state.notifications)) state.notifications = [];
+      if (state.cloudUrl) {
+        document.getElementById('cloud-url-input').value = state.cloudUrl;
+        document.getElementById('cloud-key-input').value = state.cloudKey || '';
+        pullFromCloud(false);
+      }
+      applyTheme();
+      const remInput = document.getElementById('reminder-time-input');
+      if (remInput) remInput.value = state.reminderTime || '20:00';
+      seedDailyNotifications();
+      renderNotifications();
+      renderAll();
+    } catch (bootErr) {
+      console.error('Init recovery:', bootErr);
+      renderAll();
+    }
+  </script>
+</body>
+</html>
