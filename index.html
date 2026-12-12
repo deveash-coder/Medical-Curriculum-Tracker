@@ -2,7 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#f3f6fb" />
+  <link rel="manifest" href="manifest.json" />
   <title>Semester 1 Curriculum Tracker (2026–2027)</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
@@ -73,6 +77,13 @@
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media (max-width: 639px) {
+      input[type="text"], input[type="url"], input[type="password"], textarea, select {
+        font-size: 16px !important;
+      }
+    }
     html.dark body {
       background-color: #0b1120;
       color: #e2e8f0;
@@ -106,8 +117,8 @@
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased overflow-x-hidden">
+  <div class="max-w-6xl mx-auto px-3.5 sm:px-6 pt-5 pb-24 sm:py-8">
     <!-- Header -->
     <header class="mb-6">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
@@ -240,7 +251,7 @@
         </div>
 
         <!-- Built-in Pomodoro Timer & White Noise -->
-        <div class="rounded-3xl p-6 text-white flex flex-col justify-between relative overflow-hidden" style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.78) 0%, rgba(30, 27, 75, 0.68) 100%); backdrop-filter: blur(28px) saturate(190%); -webkit-backdrop-filter: blur(28px) saturate(190%); border: 1px solid rgba(255, 255, 255, 0.25); box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.32), 0 16px 38px -12px rgba(15, 23, 42, 0.45);">
+        <div id="pomo-console" class="rounded-3xl p-5 sm:p-6 text-white flex flex-col justify-between relative overflow-hidden" style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.78) 0%, rgba(30, 27, 75, 0.68) 100%); backdrop-filter: blur(28px) saturate(190%); -webkit-backdrop-filter: blur(28px) saturate(190%); border: 1px solid rgba(255, 255, 255, 0.25); box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.32), 0 16px 38px -12px rgba(15, 23, 42, 0.45);">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-1.5">
               <span id="pomo-phase-badge" class="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-md bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
@@ -335,13 +346,13 @@
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-          <div class="flex flex-wrap items-center gap-1.5" id="type-filters">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0 sm:flex-wrap" id="type-filters">
             <span class="text-xs font-medium text-slate-400 mr-1">Type:</span>
             <button data-type="all" class="filter-type-btn px-2.5 py-1 text-xs font-medium rounded-lg transition">All</button>
             <button data-type="Lecture" class="filter-type-btn px-2.5 py-1 text-xs font-medium rounded-lg transition">Lectures</button>
             <button data-type="Practical" class="filter-type-btn px-2.5 py-1 text-xs font-medium rounded-lg transition">Practicals</button>
           </div>
-          <div class="flex flex-wrap items-center gap-1.5" id="status-filters">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0 sm:flex-wrap" id="status-filters">
             <span class="text-xs font-medium text-slate-400 mr-1">Status:</span>
             <button data-status="all" class="filter-status-btn px-2.5 py-1 text-xs font-medium rounded-lg transition">All</button>
             <button data-status="todo" class="filter-status-btn px-2.5 py-1 text-xs font-medium rounded-lg transition">To-Do</button>
@@ -354,7 +365,7 @@
         </div>
 
         <!-- Tag Filter Row -->
-        <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-100" id="tag-filters"></div>
+        <div class="flex items-center gap-1.5 pt-2 border-t border-slate-100 overflow-x-auto no-scrollbar pb-1 sm:pb-0 sm:flex-wrap" id="tag-filters"></div>
       </section>
 
       <!-- Curriculum List -->
@@ -508,6 +519,19 @@
 
   <!-- Toast -->
   <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-medium shadow-lg"></div>
+
+  <!-- Mobile Floating Bottom Nav -->
+  <nav class="sm:hidden fixed bottom-3 left-3 right-3 z-40 liquid-glass rounded-2xl p-1.5 flex items-center justify-around gap-1">
+    <button type="button" data-mobile-nav="curriculum" class="mobile-nav-btn flex-1 py-2 rounded-xl text-xs font-semibold transition">
+      Curriculum
+    </button>
+    <button type="button" data-mobile-nav="planner" class="mobile-nav-btn flex-1 py-2 rounded-xl text-xs font-semibold transition">
+      Daily Planner
+    </button>
+    <button type="button" data-mobile-nav="timer" class="mobile-nav-btn flex-1 py-2 rounded-xl text-xs font-semibold transition">
+      Focus Timer
+    </button>
+  </nav>
 
   <script>
     const CURRICULUM = [
@@ -884,6 +908,7 @@
       updatedAt: 0,
       cloudUrl: "",
       cloudKey: "",
+      pendingSync: false,
       darkMode: false,
       reminderTime: "20:00",
       notifications: [],
@@ -1004,14 +1029,52 @@
       }
     }
 
+    function addDaysClamped(baseIso, daysToAdd, maxIso) {
+      const d = new Date(baseIso + 'T00:00:00');
+      if (isNaN(d)) return maxIso;
+      d.setDate(d.getDate() + daysToAdd);
+      const cand = toIsoDate(d);
+      if (maxIso && cand > maxIso) return maxIso;
+      return cand;
+    }
+
+    function getPreExamReviewDate(todayIso, examIso) {
+      const ex = new Date(examIso + 'T00:00:00');
+      const td = new Date(todayIso + 'T00:00:00');
+      if (isNaN(ex) || isNaN(td)) return examIso;
+      const target = new Date(ex);
+      target.setDate(target.getDate() - 5);
+      if (target <= td) {
+        const nextDay = new Date(td);
+        nextDay.setDate(nextDay.getDate() + 1);
+        const nextIso = toIsoDate(nextDay);
+        return nextIso > examIso ? examIso : nextIso;
+      }
+      return toIsoDate(target);
+    }
+
     function setPass(id, level) {
-      const wasDone = isDone(id);
+      const prev = getPass(id);
+      const wasDone = prev >= 1;
+      const todayIso = getTodayIso();
       if (level <= 0) {
         delete state.passes[id];
         if (wasDone) recordHistoryItem(id, false);
       } else {
-        state.passes[id] = Math.min(3, level);
+        const nextLevel = Math.min(3, level);
+        state.passes[id] = nextLevel;
         if (!wasDone) recordHistoryItem(id, true);
+        if (nextLevel === 1 && prev < 1) {
+          const revDate = addDaysClamped(todayIso, 3, state.examDate);
+          state.schedule[id] = revDate;
+          showToast(`1st Pass done! Reviewed pass queued for ${formatDisplayDate(revDate)}`);
+        } else if (nextLevel === 2 && prev < 2) {
+          const mastDate = getPreExamReviewDate(todayIso, state.examDate);
+          state.schedule[id] = mastDate;
+          showToast(`Reviewed! Mastered pass queued for ${formatDisplayDate(mastDate)}`);
+        } else if (nextLevel === 3) {
+          showToast('Topic Mastered!');
+        }
       }
     }
 
@@ -1037,6 +1100,7 @@
           state.updatedAt = parsed.updatedAt || 0;
           state.cloudUrl = parsed.cloudUrl || "";
           state.cloudKey = parsed.cloudKey || "";
+          state.pendingSync = !!parsed.pendingSync;
           state.darkMode = !!parsed.darkMode;
           state.reminderTime = parsed.reminderTime || "20:00";
           state.notifications = Array.isArray(parsed.notifications) ? parsed.notifications : [];
@@ -1067,6 +1131,7 @@
           updatedAt: state.updatedAt,
           cloudUrl: state.cloudUrl,
           cloudKey: state.cloudKey,
+          pendingSync: state.pendingSync,
           darkMode: state.darkMode,
           reminderTime: state.reminderTime,
           notifications: state.notifications.slice(0, 20),
@@ -1282,8 +1347,12 @@
     function renderUpNext() {
       const all = getAllItems();
       const todayIso = getTodayIso();
-      const unchecked = all.filter(i => !isDone(i.id));
-      const sorted = unchecked.sort((a, b) => {
+      const candidates = all.filter(i => {
+        const p = getPass(i.id);
+        if (p === 0) return true;
+        return p < 3 && state.schedule[i.id] === todayIso;
+      });
+      const sorted = candidates.sort((a, b) => {
         const aToday = state.schedule[a.id] === todayIso ? 0 : 1;
         const bToday = state.schedule[b.id] === todayIso ? 0 : 1;
         if (aToday !== bToday) return aToday - bToday;
@@ -1311,7 +1380,7 @@
             </div>
             <div class="flex items-center gap-1.5 pt-1">
               <button type="button" data-quick-done="${item.id}" class="flex-1 px-2 py-1 text-[11px] font-semibold rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 transition">
-                Mark 1st Pass
+                ${getPass(item.id) === 0 ? 'Mark 1st Pass' : getPass(item.id) === 1 ? 'Mark Reviewed' : 'Mark Mastered'}
               </button>
               <button type="button" data-focus-item="${item.id}" class="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition">
                 Focus
@@ -1339,6 +1408,12 @@
         const active = btn.dataset.view === state.activeView;
         btn.className = `view-tab-btn px-4 py-2 text-xs font-semibold rounded-full transition ${
           active ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+        }`;
+      });
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        const active = btn.dataset.mobileNav === state.activeView;
+        btn.className = `mobile-nav-btn flex-1 py-2 rounded-xl text-xs font-semibold transition ${
+          active ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
         }`;
       });
 
@@ -1447,10 +1522,10 @@
                       <button type="button" data-tag-toggle="${item.id}" title="Manage tags" class="p-1.5 rounded-lg transition ${itemTags.length || tagOpen ? 'text-slate-700 bg-slate-100' : 'text-slate-300 hover:text-slate-700 hover:bg-slate-100'}">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
                       </button>
-                      <button type="button" data-flag="${item.id}" title="Flag for review" class="p-1.5 rounded-lg transition ${flagged ? 'text-amber-500 bg-amber-50' : 'text-slate-300 hover:text-amber-500 hover:bg-slate-100'}">
+                      <button type="button" data-flag="${item.id}" title="Flag for review" class="p-2 sm:p-1.5 rounded-lg transition ${flagged ? 'text-amber-500 bg-amber-50' : 'text-slate-300 hover:text-amber-500 hover:bg-slate-100'}">
                         <svg class="w-4 h-4" fill="${flagged ? 'currentColor' : 'none'}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
                       </button>
-                      <button type="button" data-note-toggle="${item.id}" title="Add study note" class="p-1.5 rounded-lg transition ${note || noteOpen ? 'text-indigo-600 bg-indigo-50' : 'text-slate-300 hover:text-indigo-600 hover:bg-slate-100'}">
+                      <button type="button" data-note-toggle="${item.id}" title="Add study note" class="p-2 sm:p-1.5 rounded-lg transition ${note || noteOpen ? 'text-indigo-600 bg-indigo-50' : 'text-slate-300 hover:text-indigo-600 hover:bg-slate-100'}">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                       </button>
                     </div>
@@ -1650,11 +1725,24 @@
       updatePomodoroUI();
     }
 
-    // View tabs
+    // View tabs & Mobile Bottom Nav
     document.querySelectorAll('.view-tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         state.activeView = btn.dataset.view;
         renderAll();
+      });
+    });
+    document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.mobileNav;
+        if (target === 'timer') {
+          const el = document.getElementById('pomo-console');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          state.activeView = target;
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
       });
     });
 
@@ -1702,7 +1790,8 @@
     document.getElementById('up-next-list').addEventListener('click', e => {
       const doneBtn = e.target.closest('[data-quick-done]');
       if (doneBtn) {
-        setPass(doneBtn.dataset.quickDone, 1);
+        const id = doneBtn.dataset.quickDone;
+        setPass(id, Math.min(3, getPass(id) + 1));
         saveState();
         renderAll();
         return;
@@ -2157,8 +2246,15 @@ function doPost(e) {
       if (txt) txt.textContent = label;
     }
 
+    let vercelSyncActive = false;
+
     function getEndpointInfo() {
       const raw = (state.cloudUrl || '').trim().replace(/\/+$/, '');
+      if (!raw) {
+        if (vercelSyncActive) return { kind: 'vercel', url: '/api/sync' };
+        return null;
+      }
+      if (raw === '/api/sync') return { kind: 'vercel', url: '/api/sync' };
       if (!raw.startsWith('https://')) return null;
       if (raw.includes('firebaseio.com') || raw.includes('firebasedatabase.app')) {
         const url = raw.endsWith('.json') ? raw : raw + '/sem1_tracker.json';
@@ -2168,6 +2264,19 @@ function doPost(e) {
         return { kind: 'jsonbin', url: raw };
       }
       return { kind: 'appsscript', url: raw };
+    }
+
+    async function probeVercelSync() {
+      if (state.cloudUrl) return;
+      if (!window.location || !window.location.protocol.startsWith('http')) return;
+      try {
+        const res = await fetch('/api/sync', { method: 'GET' });
+        const ct = res.headers.get('content-type') || '';
+        if (res.ok && ct.includes('application/json')) {
+          vercelSyncActive = true;
+          await pullFromCloud(false);
+        }
+      } catch (e) {}
     }
 
     async function pullFromCloud(showMsg) {
@@ -2201,7 +2310,7 @@ function doPost(e) {
         } else if ((!remote || !remote.updatedAt) && (state.updatedAt || 0) > 0) {
           await pushToCloud();
         }
-        setCloudStatus('ok', 'Synced');
+        setCloudStatus('ok', ep.kind === 'vercel' ? 'Vercel Synced' : 'Synced');
       } catch (err) {
         setCloudStatus('err', 'Sync error');
         if (showMsg) showToast('Could not reach Cloud Sync URL');
@@ -2211,6 +2320,12 @@ function doPost(e) {
     async function pushToCloud() {
       const ep = getEndpointInfo();
       if (!ep) return;
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        state.pendingSync = true;
+        saveState(true);
+        setCloudStatus('err', 'Offline (queued)');
+        return;
+      }
       setCloudStatus('syncing', 'Saving...');
       try {
         const payload = { ...buildSyncPayload(), updatedAt: state.updatedAt || Date.now() };
@@ -2221,10 +2336,24 @@ function doPost(e) {
         if (ep.kind === 'jsonbin' && state.cloudKey) headers['X-Master-Key'] = state.cloudKey;
         const res = await fetch(ep.url, { method, headers, body: JSON.stringify(payload) });
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        setCloudStatus('ok', 'Synced');
+        state.pendingSync = false;
+        saveState(true);
+        setCloudStatus('ok', ep.kind === 'vercel' ? 'Vercel Synced' : 'Synced');
       } catch (err) {
-        setCloudStatus('err', 'Sync error');
+        state.pendingSync = true;
+        saveState(true);
+        setCloudStatus('err', 'Offline (queued)');
       }
+    }
+
+    window.addEventListener('online', () => {
+      if (state.pendingSync && getEndpointInfo()) {
+        pushToCloud().then(() => showToast('Back online — progress synced!'));
+      }
+    });
+
+    if ('serviceWorker' in navigator && window.location && window.location.protocol.startsWith('http') && !window.location.hostname.includes('googleusercontent')) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
     }
 
     function scheduleCloudPush() {
@@ -2411,6 +2540,8 @@ function doPost(e) {
         document.getElementById('cloud-url-input').value = state.cloudUrl;
         document.getElementById('cloud-key-input').value = state.cloudKey || '';
         pullFromCloud(false);
+      } else {
+        probeVercelSync();
       }
       applyTheme();
       const remInput = document.getElementById('reminder-time-input');
